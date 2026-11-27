@@ -1,0 +1,23 @@
+<configuration>
+    <!-- keep the terminal clean, logs go to a file -->
+    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+        <file>${LOS_LOG_DIR:-./data/logs}/console.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+    <appender name="WARN_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>ERROR</level>
+        </filter>
+        <encoder>
+            <pattern>%msg%n</pattern>
+        </encoder>
+    </appender>
+    <logger name="com.zaxxer.hikari" level="WARN"/>
+    <logger name="org.flywaydb" level="WARN"/>
+    <root level="INFO">
+        <appender-ref ref="FILE"/>
+        <appender-ref ref="WARN_CONSOLE"/>
+    </root>
+</configuration>
