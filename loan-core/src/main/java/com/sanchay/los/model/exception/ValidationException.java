@@ -1,0 +1,25 @@
+package com.sanchay.los.model.exception;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class ValidationException extends LosException {
+    private final Map<String, String> fieldErrors;
+
+    public ValidationException(String message) {
+        this(message, Map.of());
+    }
+
+    public ValidationException(String message, Map<String, String> fieldErrors) {
+        super("VALIDATION_FAILED", message);
+        this.fieldErrors = Map.copyOf(new LinkedHashMap<>(fieldErrors));
+    }
+
+    public static ValidationException field(String field, String message) {
+        return new ValidationException(message, Map.of(field, message));
+    }
+
+    public Map<String, String> fieldErrors() {
+        return fieldErrors;
+    }
+}
