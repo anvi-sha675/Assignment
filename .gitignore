@@ -1,0 +1,28 @@
+# build output
+target/
+**/node_modules/
+loan-frontend/node/
+loan-frontend/dist/
+*.class
+
+# runtime data (documents, CSV exports) and secrets
+data/
+exports/
+.env
+*.log
+logs/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# test output
+loan-frontend/test-results/
+loan-frontend/playwright-report/
+.env.local.sh
+data-web.log
+scripts/docs/design.html
+loan-frontend/test-results/
