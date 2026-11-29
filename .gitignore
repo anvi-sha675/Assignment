@@ -1,0 +1,33 @@
+# Build output (regenerate with mvnw / npm)
+target/
+**/node_modules/
+**/frontend/node/
+**/frontend/dist/
+*.class
+*.tsbuildinfo
+
+# Secrets and local settings - never commit these
+.env
+.env.*
+!.env.example
+*.local.sh
+
+# Runtime output: generated PDFs, CSV exports, logs
+data/
+exports/
+logs/
+*.log
+
+# Test and verification artefacts
+# (the curated UI screenshots in docs/evidence/*.png are kept)
+**/frontend/test-results/
+**/frontend/playwright-report/
+**/docs/evidence/verification_*.html
+**/docs/tools/design.html
+
+# Editor, tooling and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
