@@ -1,0 +1,106 @@
+/*
+ * Sanchay LOS design tokens.
+ * "Royal Sapphire" palette: primary sapphire #0E2A47, secondary blue #1E4C7C,
+ * gold accent #C9A227, warm neutral #F2EFE8. A sober, institutional banking
+ * surface: flat colour, no gradients, no motion.
+ * Text colours are chosen for WCAG 2.1 AA on both canvas and card; status always pairs with an icon or label.
+ */
+:root {
+  /* neutrals (sapphire-tinted, on a warm paper canvas) */
+  --ink: #0e2a47;
+  --ink-2: #1b3c5e;
+  --ink-3: #35546f;
+  --ink-soft: #8fa1b3;
+  --paper: #f2efe8;
+  --paper-2: #e7e3da;
+  --surface: #ffffff;
+  --line: #ded9cf;
+  --line-strong: #c7c0b3;
+  --muted: #566a7d;
+
+  /* brand (kept under the old --brass names so every component follows) */
+  --brass: #1e4c7c;
+  --brass-hover: #0e2a47;
+  --brass-tint: #e9eff5;
+  --on-accent: #ffffff;
+  --accent-text: #1a4269;
+  --saffron: #c9a227;
+  --saffron-tint: #faf3de;
+  --apricot-text: #745c0f;
+  --blush: #d6cfc2;
+  --plum: #0e2a47;
+  --wine: #1e4c7c;
+  --accent-grad: #1e4c7c;
+  --sunset-grad: #0e2a47;
+
+  /* dark rail */
+  --rail-bg: #0e2a47;
+  --rail-bg-2: #163a5e;
+  --rail-text: #eef2f6;
+  --rail-muted: #a9bac9;
+  --rail-line: rgba(255, 255, 255, 0.1);
+
+  /* status (icon / bar colour, readable text colour, tint background) */
+  --st-draft: #64748b;
+  --st-draft-text: #475569;
+  --st-draft-bg: #eef0f3;
+  --st-review: #a8821f;
+  --st-review-text: #745c0f;
+  --st-review-bg: #faf3de;
+  --st-credit: #1e4c7c;
+  --st-credit-text: #1a4269;
+  --st-credit-bg: #e9eff5;
+  --st-disbursed: #2e6b4f;
+  --st-disbursed-text: #255841;
+  --st-disbursed-bg: #e9f1ec;
+  --st-push: #0e2a47;
+  --st-push-text: #0e2a47;
+  --st-push-bg: #e6eaef;
+  --st-exit: #334e68;
+  --st-exit-text: #27405a;
+  --st-exit-bg: #e9edf2;
+  --st-rejected: #9b2c2c;
+  --st-rejected-text: #8a2727;
+  --st-rejected-bg: #f6eaea;
+
+  --ok: #255841;
+  --ok-bg: #e9f1ec;
+  --warn: #745c0f;
+  --warn-bg: #faf3de;
+  --bad: #8a2727;
+  --bad-bg: #f6eaea;
+
+  /* type: IBM Plex Sans (institutional grotesque) for UI, IBM Plex Mono for codes,
+     Source Serif 4 for display headings on the public pages */
+  --font-ui: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-28: 28px;
+
+  /* 4 px grid */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 10px;
+  --rail-w: 256px;
+  --rail-w-collapsed: 76px;
+  --topbar-h: 68px;
+
+  --shadow-card: 0 1px 2px rgba(14, 42, 71, 0.06), 0 1px 1px rgba(14, 42, 71, 0.03);
+  --shadow-pop: 0 12px 32px rgba(14, 42, 71, 0.16), 0 2px 6px rgba(14, 42, 71, 0.08);
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--brass);
+  --ease: linear;
+}
