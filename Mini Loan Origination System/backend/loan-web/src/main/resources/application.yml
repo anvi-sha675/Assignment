@@ -1,0 +1,113 @@
+# Spring settings for the web app. Shared core settings (los.*) come from los.yml in loan-core.
+spring:
+  application:
+    name: sanchay-los
+  config:
+    import: classpath:los.yml
+  profiles:
+    default: dev
+  jackson:
+    time-zone: Asia/Kolkata
+  mvc:
+    problemdetails:
+      # GlobalExceptionHandler renders every error (including framework ones) as RFC 7807
+      enabled: false
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 365d
+  servlet:
+    multipart:
+      enabled: false
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: ${FORWARD_HEADERS:none}
+  error:
+    include-stacktrace: never
+    include-message: never
+  servlet:
+    session:
+      # idle timeout; the absolute limit (LOS_SESSION_MAX_HOURS) is enforced by SessionValidationFilter
+      timeout: ${LOS_SESSION_IDLE_MINUTES:15}m
+      cookie:
+        name: LOS_SESSION
+        http-only: true
+        secure: false
+        same-site: strict
+  compression:
+    enabled: true
+    mime-types: application/json,text/css,application/javascript,text/html,image/svg+xml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+info:
+  app:
+    name: Sanchay LOS
+    description: Mini Loan Origination System (Java 21, plain JDBC, MySQL 8)
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  packages-to-scan: com.sanchay.los.web.controller
+
+logging:
+  level:
+    root: INFO
+    com.zaxxer.hikari: WARN
+    org.flywaydb: INFO
+  pattern:
+    level: "%5p [%X{traceId:-}]"
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+los:
+  profile: dev
+
+---
+spring:
+  config:
+    activate:
+      on-profile: demo
+los:
+  profile: demo
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+los:
+  profile: prod
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+logging:
+  structured:
+    format:
+      console: ecs
