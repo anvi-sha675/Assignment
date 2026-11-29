@@ -1,0 +1,59 @@
+# Sanchay LOS - shared settings for the core (console + web).
+# ${ENV_VAR:default} placeholders are resolved from environment variables.
+# The web app imports this file through spring.config.import.
+los:
+  brand:
+    name: ${LOS_BRAND_NAME:Sanchay LOS}
+  profile: ${LOS_PROFILE:dev}
+  zone: Asia/Kolkata
+  db:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/los?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata&connectionTimeZone=Asia/Kolkata&forceConnectionTimeZoneToSession=true}
+    user: ${DB_USER:los}
+    password: ${DB_PASSWORD:}
+    pool-size: ${DB_POOL_SIZE:12}
+  verification:
+    # Isolated schema used by the Verification Center (reset on every run)
+    db-url: ${VERIFY_DB_URL:}
+  security:
+    kyc-enc-key: ${KYC_ENC_KEY:}
+    admin-bootstrap-password: ${ADMIN_BOOTSTRAP_PASSWORD:}
+    demo-user-password: ${DEMO_USER_PASSWORD:}
+    max-failed-logins: 5
+    lockout-minutes: 15
+    # idle and absolute session timeouts (web and console)
+    session-idle-minutes: ${LOS_SESSION_IDLE_MINUTES:15}
+    session-max-hours: ${LOS_SESSION_MAX_HOURS:8}
+    # demo profile only: show the shared demo password on the sign-in page (never in dev / prod)
+    show-demo-credentials: ${LOS_SHOW_DEMO_CREDENTIALS:false}
+  storage:
+    documents-dir: ${LOS_DOCUMENTS_DIR:./data/documents}
+    exports-dir: ${LOS_EXPORTS_DIR:./data/exports}
+  utilities:
+    enabled: ${LOS_UTILITIES_ENABLED:true}
+    core-push-batch-size: 100
+    core-push-max-backoff-seconds: 300
+  # Defaults for version 1 of each product's lending rules.
+  # After first start, rules live in product_config and are edited from Admin -> Product Rules.
+  products:
+    PERSONAL:
+      min-amount: 50000.00
+      max-amount: 500000.00
+      min-tenure-months: 12
+      max-tenure-months: 60
+      min-monthly-income: 20000.00
+      annual-interest-rate: 12.000
+      max-foir-percent: 50.0000
+      co-borrower-allowed: true
+      min-age-years: 21
+      max-age-years: 60
+    EDUCATION:
+      min-amount: 100000.00
+      max-amount: 1000000.00
+      min-tenure-months: 12
+      max-tenure-months: 84
+      min-monthly-income: 15000.00
+      annual-interest-rate: 10.000
+      max-foir-percent: 50.0000
+      co-borrower-allowed: false
+      min-age-years: 21
+      max-age-years: 60
