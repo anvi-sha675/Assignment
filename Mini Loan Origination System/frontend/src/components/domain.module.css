@@ -1,0 +1,383 @@
+/* stage tracker */
+.tracker {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  padding: 18px 4px 8px;
+  overflow-x: auto;
+}
+.step {
+  flex: 1;
+  /* wide enough for "24 Nov 2026, 11:10" plus a gutter, so neighbouring dates never run together */
+  min-width: 132px;
+  padding-right: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+}
+.stepLine {
+  position: absolute;
+  top: 11px;
+  left: 24px;
+  right: 2px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--paper-2);
+}
+.stepLineDone {
+  background: var(--brass);
+}
+.node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--surface) center / 13px no-repeat;
+}
+.nodeDone {
+  border-color: transparent;
+  background-color: var(--brass);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+.nodeCurrent {
+  border: 3px solid var(--brass);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px var(--brass-tint);
+}
+.nodeCurrent::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brass);
+}
+.nodeRejected {
+  border-color: transparent;
+  background-color: var(--st-rejected);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+  box-shadow: 0 0 0 4px var(--st-rejected-bg);
+}
+.stepLabel {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.stepLabelOn {
+  color: var(--ink);
+}
+.stepMeta {
+  font-size: var(--fs-12);
+  color: var(--muted);
+  margin-top: 2px;
+}
+.branch {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--st-rejected-bg);
+  font-size: var(--fs-12);
+  color: var(--st-rejected-text);
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nodeCurrent {
+    box-shadow: 0 0 0 4px var(--brass-tint);
+  }
+}
+
+/* rule checklist */
+.rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rule {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-13);
+}
+.rule:last-child {
+  border-bottom: none;
+}
+.ruleIcon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+}
+.ruleIcon svg {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.5;
+}
+.pass {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.fail {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.pending {
+  background: var(--paper-2);
+  color: var(--muted);
+}
+.ruleName {
+  font-weight: 600;
+}
+.ruleMsg {
+  color: var(--muted);
+  font-size: var(--fs-12);
+  margin-top: 1px;
+}
+.ruleVals {
+  text-align: right;
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+.ruleActual {
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+  color: var(--ink);
+}
+.ruleFail .ruleActual {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+/* FOIR gauge */
+.gauge {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--paper-2);
+  overflow: visible;
+  margin: 8px 0 22px;
+}
+.gaugeFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 5px;
+  background: var(--st-credit);
+}
+.gaugeOver {
+  background: var(--st-rejected);
+}
+.gaugeMarker {
+  position: absolute;
+  top: -5px;
+  width: 2px;
+  height: 20px;
+  background: var(--ink);
+}
+.gaugeMarkerLabel {
+  position: absolute;
+  top: 18px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.metricLabel {
+  font-size: var(--fs-12);
+  color: var(--muted);
+}
+.metricValue {
+  font-family: var(--font-mono);
+  font-size: var(--fs-20);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ageing */
+.age {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 4px;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  font-family: var(--font-mono);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.ageDue {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: #e6d6a3;
+}
+.ageOverdue {
+  background: var(--bad-bg);
+  color: var(--bad);
+  border-color: #e3c6c6;
+}
+
+/* timeline */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--line-strong);
+}
+.event {
+  position: relative;
+  padding: 0 0 18px 28px;
+}
+.eventDot {
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.eventHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.eventAction {
+  font-weight: 600;
+  font-size: var(--fs-13);
+}
+.eventMeta {
+  font-size: var(--fs-12);
+  color: var(--muted);
+}
+.eventRemarks {
+  margin-top: 4px;
+  font-size: var(--fs-13);
+  color: var(--ink-2);
+  max-width: 90ch;
+}
+.transition {
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  color: var(--ink-2);
+}
+
+/* table cells: FOIR meter, person */
+.meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.meterTrack {
+  width: 64px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+.meterFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+.meterOk {
+  background: var(--ink-3);
+}
+.meterWarn {
+  background: var(--saffron);
+}
+.meterBad {
+  background: var(--bad);
+}
+.meterText {
+  min-width: 44px;
+  font-size: var(--fs-13);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.meterNone {
+  color: var(--muted);
+}
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.personAvatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.personText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+.personName {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.personSub {
+  font-size: var(--fs-12);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tagPersonal {
+  background: var(--brass-tint);
+  color: var(--accent-text);
+}
+.tagEducation {
+  background: var(--saffron-tint);
+  color: var(--apricot-text);
+}
