@@ -1,0 +1,564 @@
+=====================================================================================
+  SANCHAY LOS - MINI LOAN ORIGINATION SYSTEM
+  TESTING GUIDE FOR THE REVIEWER (console application)
+=====================================================================================
+
+Hello! This guide walks you through checking the project yourself, one test at a
+time. For each test, follow the steps, compare what you see with "EXPECTED", and
+tick PASS or FAIL. At the end there is a space for your overall conclusion.
+
+The project is a menu-driven CONSOLE application (Java 21 + MySQL 8). There is a web
+version in the repository too, but it is NOT part of this review.
+
+Estimated time: about 15 minutes for setup, then 60 to 90 minutes for all the tests.
+
+
+-------------------------------------------------------------------------------------
+ CONTENTS
+-------------------------------------------------------------------------------------
+  Part A  One-time setup
+  Part B  Starting the console and signing in
+  Part C  Automated tests (one command, 176 tests)
+  Part D  Built-in verification scenarios (14 checks, automatic)
+  Part E  Manual tests, step by step (25 tests)
+  Part F  Your results summary and conclusion
+
+
+=====================================================================================
+ PART A - ONE-TIME SETUP
+=====================================================================================
+
+You need these installed:
+  1. JDK 21 or newer (for example Eclipse Temurin 21). Java 17 is NOT enough.
+     Check:  java -version      (it must say "21" or higher)
+  2. MySQL Server 8.0.16 or newer, running on this computer (port 3306), and its
+     root password. The MySQL client is in  C:\Program Files\MySQL\MySQL Server 8.0\bin .
+
+All commands below are for Windows PowerShell, run from the project folder (the folder
+that contains pom.xml).
+
+A1. Create the settings file
+    In the project folder, create a file named  .env  (no other name) with exactly this
+    content. These are demo values only; use your own passwords if you prefer:
+
+      DB_USER=los
+      DB_PASSWORD=LosDemoPass#2026
+      DB_URL=jdbc:mysql://127.0.0.1:3306/los?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+      LOS_PROFILE=demo
+      KYC_ENC_KEY=8D3KvXxuzHJS0U9NFaV1tIvXc3W3uzhlxE3UAU+zKxE=
+      ADMIN_BOOTSTRAP_PASSWORD=
+      DEMO_USER_PASSWORD=Lending#Desk2026
+      SPRING_PROFILES_ACTIVE=demo
+
+    (If the folder you received already contains a .env file, you can keep it.)
+
+A2. Create the databases (once). Open a MySQL root session (it asks for the root password):
+
+      & "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p
+
+    and paste these lines (the password must match DB_PASSWORD in your .env):
+
+      CREATE DATABASE IF NOT EXISTS los CHARACTER SET utf8mb4;
+      CREATE DATABASE IF NOT EXISTS los_verify CHARACTER SET utf8mb4;
+      CREATE DATABASE IF NOT EXISTS los_test CHARACTER SET utf8mb4;
+      CREATE USER IF NOT EXISTS 'los'@'localhost' IDENTIFIED BY 'LosDemoPass#2026';
+      CREATE USER IF NOT EXISTS 'los'@'127.0.0.1' IDENTIFIED BY 'LosDemoPass#2026';
+      GRANT ALL ON los.* TO 'los'@'localhost';        GRANT ALL ON los.* TO 'los'@'127.0.0.1';
+      GRANT ALL ON los_verify.* TO 'los'@'localhost'; GRANT ALL ON los_verify.* TO 'los'@'127.0.0.1';
+      GRANT ALL ON los_test.* TO 'los'@'localhost';   GRANT ALL ON los_test.* TO 'los'@'127.0.0.1';
+      FLUSH PRIVILEGES;
+      exit
+
+    "los" is the application database (its tables and demo data are created on first
+    start), "los_verify" is an isolated copy used by the verification scenarios and
+    "los_test" is the empty database the automated tests use.
+
+A3. Make sure this terminal uses Java 21
+    If "java -version" already shows 21, skip this. Otherwise point to your JDK 21
+    folder (change the path to wherever your JDK 21 is installed):
+
+      $env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-21"; $env:Path="$env:JAVA_HOME\bin;$env:Path"
+
+    This only affects the current terminal window.
+
+
+=====================================================================================
+ PART B - STARTING THE CONSOLE AND SIGNING IN
+=====================================================================================
+
+B1. Start the console (it builds itself the first time):
+
+      powershell -ExecutionPolicy Bypass -File backend\scripts\windows\run-console.ps1
+
+    You should see:
+      Sanchay LOS  console  |  profile demo
+      User code:
+
+B2. Demo users. All of them have the same password:  Lending#Desk2026
+    (The password is not shown while you type it. That is normal.)
+
+      User code    Role                    What this user can do
+      ----------   ---------------------   ------------------------------------------
+      LO.ANITA     Loan officer (maker)    create customers, create/submit applications
+      LO.RAVI      Loan officer (maker)    same as above
+      RV.MEERA     Reviewer                approve / reject submitted applications
+      RV.SANJAY    Reviewer                same as above
+      CO.FARHAN    Credit officer          credit approval, reveal full KYC
+      DO.KAVYA     Disbursement officer    disburse approved loans
+      AU.VIKRAM    Auditor (read-only)     view everything, audit log, reveal KYC
+      ADMIN        Administrator           users, utilities, settings, demo tools
+
+B3. Main menu (shown after sign-in):
+
+      1 Customers        2 Applications      3 Review
+      4 Credit Approval  5 Disbursement      6 Reports
+      7 Utilities        8 Settings          9 Demo
+      D Dashboard        A Administration    P Change my password
+      S Switch user      0 Exit
+
+    Useful to know:
+      - "S" signs out and asks for a new user code. You will use it a lot.
+      - Type  cancel  at any prompt to go back.
+      - Wrong input is never accepted; the prompt simply asks again.
+      - Money can be typed as 100000 or 1,00,000.
+      - The demo "business date" (the system's today) is 26 Nov 2026. Ages and
+        "days waiting" are calculated from that date, not from your computer's date.
+
+B4. Demo sample customers you will use:
+
+      C-000001  Aarav Sharma   (already has an active PERSONAL application)
+      C-000002  Diya Iyer      (born 27 Nov 2005: age 20 on 26 Nov 2026, one day short)
+      C-000003  Kabir Mehta    (born 26 Nov 2005: turns 21 exactly on 26 Nov 2026)
+      C-000005  Rohan Gupta    (born 26 Nov 1965: age 61, too old)
+
+    Branch codes: BR001 Mumbai, BR002 Bengaluru, BR003 New Delhi, BR004 Pune,
+                  BR005 Chennai.
+
+
+=====================================================================================
+ PART C - AUTOMATED TESTS (one command)
+=====================================================================================
+
+The project has 176 automated tests (174 in the core + 2 in the console). They check
+every business rule, the database code, security and the scheduled utilities. They
+use a SEPARATE empty database (los_test), so your demo data is not touched.
+
+C1. Exit the console first (type 0), because the tests rebuild the console program.
+
+C2. The test database (los_test) was created in step A2. Nothing to do here.
+
+C3. Run all tests (takes about 2 to 4 minutes). Use the DB_PASSWORD from your .env:
+
+      $env:LOS_TEST_DB_PASSWORD="LosDemoPass#2026"; cd backend; .\mvnw.cmd verify
+
+    EXPECTED at the end:
+      Tests run: 174, Failures: 0, Errors: 0, Skipped: 0      (core)
+      All coverage checks have been met.
+      Tests run: 2, Failures: 0, Errors: 0, Skipped: 0        (console)
+      BUILD SUCCESS
+
+    Note: the tests connect to los_test on 127.0.0.1:3306 as user "los". If yours
+    differ, also set LOS_TEST_DB_URL and LOS_TEST_DB_USER. "Access denied" or
+    "Unknown database 'los_test'" means step A2 was skipped.
+
+    Reference result from the developer's machine, 27 Nov 2026:
+      174 + 2 tests, 0 failures, 0 errors, coverage gate met, BUILD SUCCESS.
+
+    [ ] PASS   [ ] FAIL     Your notes: ______________________________________________
+
+
+=====================================================================================
+ PART D - BUILT-IN VERIFICATION SCENARIOS (automatic, inside the console)
+=====================================================================================
+
+D1. Start the console again (Part B1) and sign in as  ADMIN.
+D2. Choose  9 Demo  ->  2 Verification scenarios runner.
+D3. Let it run all scenarios.
+
+    EXPECTED: 14 of 14 scenarios pass (S01 to S14). They run on the separate
+    "los_verify" database, so the normal demo data is not changed.
+
+    [ ] PASS   [ ] FAIL     Your notes: ______________________________________________
+
+
+=====================================================================================
+ PART E - MANUAL TESTS, STEP BY STEP
+=====================================================================================
+
+How to read each test:
+  Sign in as  = which user to use (press S to switch user if someone else is signed in)
+  Steps       = what to type, in order
+  EXPECTED    = what you should see
+Then tick PASS or FAIL and write anything unusual in the notes.
+
+Write down numbers the system gives you (customer codes, application numbers). You
+will need them in later tests. Application numbers look like PL/BR001/2026/000031
+(PL = Personal loan, ED = Education loan). You can always type the numeric ID shown
+in the "ID" column instead of the full number.
+
+  My new customer code (Test E2):        C-______________
+  My happy-path application (Test E3):   ____________________   ID: ______
+  My second customer code (Test E9):     C-______________
+
+
+-------------------------------------------------------------------------------------
+ SECTION 1 - SIGN-IN AND SECURITY
+-------------------------------------------------------------------------------------
+
+E1. Wrong password is refused, and the message does not reveal anything
+    Sign in as : (none yet)
+    Steps      : At "User code:" type  LO.ANITA , then type a wrong password.
+                 Then try user code  NOBODY.XYZ  with any password.
+    EXPECTED   : Both attempts fail with the SAME kind of message (the system does not
+                 tell you whether the user exists). Then sign in correctly as LO.ANITA
+                 with Lending#Desk2026 and the main menu appears.
+    Note       : Do not fail 5 times in a row for the same user; that locks the account
+                 for 15 minutes (tested separately in E23).
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+
+-------------------------------------------------------------------------------------
+ SECTION 2 - HAPPY PATH: ONE LOAN FROM START TO FINISH
+-------------------------------------------------------------------------------------
+
+E2. Create a new customer
+    Sign in as : LO.ANITA
+    Steps      : 1 Customers -> 1 Create, then enter:
+                   Full name ................ Test Customer One
+                   Date of birth ............ 1990-06-15
+                   Mobile ................... 9123456780
+                   Email .................... (press Enter to skip)
+                   Address line 1 ........... 10 MG Road
+                   Address line 2 ........... (press Enter to skip)
+                   City ..................... Mumbai
+                   State .................... Maharashtra
+                   PIN code ................. 400001
+                   PAN ...................... TESTA1234B
+                   Aadhaar (hidden) ......... 345678901238
+    EXPECTED   : "Created customer C-0000xx (Test Customer One)". Write the code down.
+    Tip        : If it says the mobile or PAN already exists (for example because you
+                 ran this before), change the last digit/letter and try again.
+                 The Aadhaar number must pass the official checksum; 345678901238 and
+                 456789012341 are valid dummy numbers.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E3. Create a Personal loan draft and check the EMI (worked example)
+    Sign in as : LO.ANITA
+    Steps      : 2 Applications -> 1 Create draft, then enter:
+                   Customer code ............ (your code from E2)
+                   Product .................. PERSONAL
+                   Branch code .............. BR001
+                   Requested amount ......... 1,00,000
+                   Tenure in months ......... 12
+                   Monthly net income ....... 50,000
+                   Existing obligations ..... 0
+                   Co-borrower name ......... (press Enter, none)
+    EXPECTED   : A preview line shows  EMI Rs 8,884.88  and "all rules pass".
+                 Then "Draft PL/BR001/2026/0000xx created (id NN)". Write it down.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E4. Submit the application
+    Sign in as : LO.ANITA
+    Steps      : 2 Applications -> 3 Submit -> enter your application number -> confirm Y
+    EXPECTED   : A table of rules (age, amount, tenure, income, FOIR...), all PASS.
+                 EMI 8,884.88, interest rate 12%, and the message that it moved to
+                 UNDER_REVIEW.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E5. Reviewer approves
+    Sign in as : RV.MEERA   (press S, then sign in)
+    Steps      : 3 Review. Your application is in the review queue.
+                 Choose 1 Approve -> your application number -> remarks (optional)
+                 -> confirm Y
+    EXPECTED   : "... approved; now in APPROVED".
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E6. Credit officer approves and the Application Form PDF is created
+    Sign in as : CO.FARHAN
+    Steps      : 4 Credit Approval. Your application shows "Credit approved: pending".
+                 Choose 1 Submit credit approval -> your application number -> confirm Y
+    EXPECTED   : "Credit approved. Application Form: <path to a PDF file>".
+    Extra      : 2 Applications -> 7 Documents -> your application number. The
+                 Application Form is listed. Answer Y to save a copy; the PDF appears in
+                 the data\exports folder and opens normally.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E7. Disbursement officer pays out the loan
+    Sign in as : DO.KAVYA
+    Steps      : 5 Disbursement. Your application is listed as ready.
+                 Choose 1 Disburse -> your application number.
+                 The amount is shown locked to the approved amount.
+                 First type WRONG last 4 digits (for example 0000).
+    EXPECTED   : "Confirmation did not match; nothing was disbursed."
+    Steps      : Repeat 1 Disburse, and this time type the correct last 4 digits of the
+                 application number. If asked for a reference, press Enter.
+    EXPECTED   : A disbursement receipt is printed with a reference number.
+                 Status is now DISBURSED.
+    Extra      : 5 Disbursement -> 3 Save receipt PDF -> the file is saved and opens.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E8. Push to core banking and close the loan
+    Sign in as : ADMIN
+    Steps      : 7 Utilities -> 2 Run CoreDataPush now.
+                 Then 7 Utilities -> 7 Core banking records (NG_CORE_BANKING).
+                 Then 2 Applications -> 4 View details + history -> your application.
+    EXPECTED   : Your loan appears in the core banking records, and its status is EXIT.
+                 The history table lists every step from creation to EXIT, each with
+                 the date and the user who did it (LO.ANITA, RV.MEERA, CO.FARHAN,
+                 DO.KAVYA, then the system for the core banking push).
+    Extra      : 7 Utilities -> 5 Reconciliation shows no mismatch.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+
+-------------------------------------------------------------------------------------
+ SECTION 3 - BUSINESS RULES (each application should be REJECTED automatically)
+-------------------------------------------------------------------------------------
+
+E9. Create a second customer for the rule tests
+    Sign in as : LO.ANITA
+    Steps      : Same as E2 but with: name Test Customer Two, DOB 1992-03-10,
+                 mobile 9123456781, PAN TESTB1234C, Aadhaar 456789012341.
+    EXPECTED   : Customer created. Write the code down.
+    Why        : A rejected application frees the customer for a new one, so you can
+                 run E10 to E15 one after another on this same customer.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+For E10 to E15: sign in as LO.ANITA, use 2 Applications -> 1 Create draft with the
+values shown (branch BR001, co-borrower none unless stated), then 2 Applications ->
+3 Submit. Use the customer from E9 every time.
+
+E10. Amount too low (Personal minimum is Rs 50,000)
+    Values     : PERSONAL, amount 49,999, tenure 12, income 50,000, obligations 0
+    EXPECTED   : NOT eligible, REJECTED. Failed rule AMOUNT_RANGE
+                 (allowed Rs 50,000 to Rs 5,00,000).
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E11. Tenure out of range (Personal allows 12 to 60 months)
+    Values     : PERSONAL, amount 1,00,000, tenure 61, income 50,000, obligations 0
+    EXPECTED   : REJECTED, failed rule TENURE_RANGE only.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E12. Income too low (Personal minimum Rs 20,000 per month)
+    Values     : PERSONAL, amount 1,00,000, tenure 12, income 19,999, obligations 0
+    EXPECTED   : REJECTED, failed rule MIN_INCOME.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E13. FOIR too high (EMI + existing obligations must be at most 50% of income)
+    Values     : PERSONAL, amount 1,00,000, tenure 12, income 30,000, obligations 7,000
+    EXPECTED   : REJECTED, FOIR shown as about 52.95%, failed rule FOIR_LIMIT.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E14. Education loan with a co-borrower (not allowed for EDUCATION)
+    Values     : EDUCATION, amount 2,00,000, tenure 24, income 30,000, obligations 0,
+                 co-borrower name "Ramesh Two", relation FATHER
+    EXPECTED   : The preview already warns; after submit: REJECTED, failed rule
+                 CO_BORROWER ("Co-borrower not allowed for EDUCATION").
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E15. FOIR within the limit is accepted
+    Values     : PERSONAL, amount 1,00,000, tenure 12, income 30,000, obligations 5,000
+    EXPECTED   : Eligible, FOIR about 46.28%, status UNDER_REVIEW.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E16. Only one active application per customer per product
+    Sign in as : LO.ANITA
+    Steps      : Try to create ANOTHER PERSONAL draft for the customer from E9
+                 (the application from E15 is still UNDER_REVIEW).
+    EXPECTED   : Refused, with a message that an active application already exists.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E17. Age rules (must be 21 to 60 completed years on the business date)
+    Sign in as : LO.ANITA
+    Steps      : a) Diya Iyer, C-000002 (age 20): 2 Applications -> 5 List, search
+                    "Diya" to find her draft, then 3 Submit it. If she has no draft,
+                    create a PERSONAL draft (1,00,000 / 12 / income 50,000) and submit.
+                 b) Rohan Gupta, C-000005 (age 61): the same way.
+                 c) Kabir Mehta, C-000003 (turns 21 exactly today): the same way.
+    EXPECTED   : a) REJECTED, AGE_RANGE (20 years).
+                 b) REJECTED, AGE_RANGE (61 years).
+                 c) Eligible, UNDER_REVIEW (21 on his birthday counts).
+    Note       : If a step says the customer already has an active application, list
+                 their applications (1 Customers -> 3 View) and submit the existing draft.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E18. Duplicate customer details are refused
+    Sign in as : LO.ANITA
+    Steps      : 1 Customers -> 1 Create with Aarav Sharma's mobile 9876500010
+                 (other fields any valid values, PAN TESTC1234D, Aadhaar 567890123458).
+                 Then try again with mobile 9123456789 but PAN TESTA1234B (from E2).
+                 Then once more with mobile 9123456789, PAN TESTC1234D and
+                 Aadhaar 345678901238 (from E2).
+    EXPECTED   : 1st attempt refused as duplicate mobile (it names the existing
+                 customer). 2nd refused as duplicate PAN. 3rd refused as duplicate
+                 Aadhaar.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E19. Input validation
+    Sign in as : LO.ANITA
+    Steps      : Start creating a customer or a draft and try invalid input:
+                   mobile 12345 ; PIN 4000 ; PAN abc ; Aadhaar 123456789012 ;
+                   date of birth in the future ; tenure 12.5 ; amount "abc".
+                 Type  cancel  to leave.
+    EXPECTED   : Each invalid value is refused with a clear message and the same
+                 question is asked again. Nothing is saved.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+
+-------------------------------------------------------------------------------------
+ SECTION 4 - ROLES, MAKER-CHECKER AND REJECTION WITH REASON
+-------------------------------------------------------------------------------------
+
+E20. Users only see what their role allows
+    Steps      : As LO.ANITA choose 3 Review and 4 Credit Approval.
+                 As AU.VIKRAM try 1 Customers -> 1 Create.
+                 As DO.KAVYA try 7 Utilities -> 1 Run Overdue Utility now.
+    EXPECTED   : Each action is refused with a "not allowed / access denied" type
+                 message. Nothing is changed.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E21. Reviewer rejection needs a proper reason
+    Sign in as : RV.SANJAY
+    Steps      : 3 Review -> 2 Reject -> the application from E15 (or Kabir's from E17).
+                 First type the reason  no .
+                 Then do it again with a reason of at least 10 characters, for example
+                 "Income documents not verified".
+    EXPECTED   : The short reason is refused (minimum 10 characters) and the status
+                 does not change. The proper reason works: status REJECTED, and
+                 "View details" shows the reason and the stage (REVIEW).
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E22. Add a new user, forced password change, and maker-checker rule
+    Sign in as : ADMIN
+    Steps      : A Administration -> 2 Create user:
+                   User code ........ LO.TEST
+                   Full name ........ Test Maker Checker
+                   Branch code ...... BR001
+                   Roles ............ LOAN_OFFICER,REVIEWER
+                   Temporary password Temp#Pass2026
+                 Then A Administration -> 1 List users (LO.TEST shows "Must change pw: yes").
+                 Press S and sign in as LO.TEST / Temp#Pass2026.
+    EXPECTED   : The system forces a new password first. Use for example
+                 New#Pass2026x (10+ characters with upper, lower, digit, symbol).
+    Steps      : As LO.TEST: create a new customer (name Test Customer Three,
+                 DOB 1988-01-20, mobile 9123456782, PAN TESTD1234E,
+                 Aadhaar 678901234560, other fields as in E2). Create a PERSONAL draft
+                 for them (1,00,000 / 12 / income 50,000 / obligations 0) and submit it.
+                 Then go to 3 Review and try to approve that SAME application yourself.
+    EXPECTED   : Refused: the person who created the application cannot review it
+                 (maker-checker). A different reviewer (RV.MEERA) can approve it.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E23. Account lockout after 5 wrong passwords
+    Steps      : Press S. Enter user code LO.TEST and a wrong password 5 times.
+                 (The console may exit after 5 failures in a row; just start it again.)
+                 Then try LO.TEST with the correct password.
+    EXPECTED   : The account is locked for 15 minutes; even the correct password does
+                 not work. As ADMIN, A Administration -> 1 List users shows LO.TEST
+                 with "Locked until". A Administration -> 4 Reset password unlocks it.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+
+-------------------------------------------------------------------------------------
+ SECTION 5 - PRIVACY, AUDIT, REPORTS, UTILITIES
+-------------------------------------------------------------------------------------
+
+E24. KYC data is masked, and full reveal is restricted and audited
+    Steps      : As LO.ANITA: 1 Customers -> 3 View -> C-000001.
+    EXPECTED   : Mobile, PAN and Aadhaar are partly hidden (only the last digits show).
+    Steps      : As LO.ANITA try 1 Customers -> 5 Reveal full KYC.
+    EXPECTED   : Refused (loan officers may not reveal).
+    Steps      : As AU.VIKRAM (or CO.FARHAN): 1 Customers -> 5 Reveal full KYC ->
+                 C-000001 -> confirm Y.
+    EXPECTED   : Full PAN and Aadhaar shown. Then as ADMIN: A Administration ->
+                 5 Audit log shows a KYC reveal event by that user.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+E25. Reports, dashboard and overdue utility
+    Sign in as : ADMIN
+    Steps      : a) D Dashboard.
+                 b) 6 Reports -> run R1 (application register) with blank filters, then
+                    R2 to R6. Export one of them to CSV.
+                 c) 7 Utilities -> 1 Run Overdue Utility now, then 4 View alerts.
+                    Run it a second time.
+    EXPECTED   : a) Counts per stage, items needing attention, recent activity.
+                 b) Each report shows rows and totals in Indian format
+                    (for example 1,00,000). The CSV file is saved and opens in Excel.
+                 c) Reviews waiting more than 2 days (by business date) get an overdue
+                    alert. The second run creates NO duplicate alerts.
+    [ ] PASS   [ ] FAIL     Notes: ___________________________________________________
+
+
+=====================================================================================
+ PART F - RESULTS SUMMARY AND CONCLUSION
+=====================================================================================
+
+Reviewer name: ______________________________      Date: ____________________
+
+  Part / Test                                         PASS   FAIL   Notes
+  --------------------------------------------------  -----  -----  -----------------
+  C   Automated tests (176)                           [ ]    [ ]
+  D   Verification scenarios (14)                     [ ]    [ ]
+  E1  Sign-in / wrong password                        [ ]    [ ]
+  E2  Create customer                                 [ ]    [ ]
+  E3  Draft + EMI 8,884.88                            [ ]    [ ]
+  E4  Submit                                          [ ]    [ ]
+  E5  Review approve                                  [ ]    [ ]
+  E6  Credit approval + PDF                           [ ]    [ ]
+  E7  Disbursement + receipt                          [ ]    [ ]
+  E8  Core banking push + history                     [ ]    [ ]
+  E9  Second customer                                 [ ]    [ ]
+  E10 Amount too low                                  [ ]    [ ]
+  E11 Tenure out of range                             [ ]    [ ]
+  E12 Income too low                                  [ ]    [ ]
+  E13 FOIR too high                                   [ ]    [ ]
+  E14 Education + co-borrower                         [ ]    [ ]
+  E15 FOIR within limit                               [ ]    [ ]
+  E16 One active application                          [ ]    [ ]
+  E17 Age rules                                       [ ]    [ ]
+  E18 Duplicate mobile / PAN                          [ ]    [ ]
+  E19 Input validation                                [ ]    [ ]
+  E20 Role restrictions                               [ ]    [ ]
+  E21 Rejection reason                                [ ]    [ ]
+  E22 New user + maker-checker                        [ ]    [ ]
+  E23 Account lockout                                 [ ]    [ ]
+  E24 KYC masking + audit                             [ ]    [ ]
+  E25 Reports, dashboard, overdue                     [ ]    [ ]
+
+  Total PASS: ______ / 27        Total FAIL: ______
+
+Problems found (test number, what happened, what you expected):
+  1. _______________________________________________________________________________
+  2. _______________________________________________________________________________
+  3. _______________________________________________________________________________
+
+Overall conclusion (tick one):
+  [ ] Works as described - ready to accept
+  [ ] Works, with minor issues (listed above)
+  [ ] Not acceptable - serious issues (listed above)
+
+Comments:
+  ________________________________________________________________________________
+  ________________________________________________________________________________
+  ________________________________________________________________________________
+
+
+-------------------------------------------------------------------------------------
+ TROUBLESHOOTING
+-------------------------------------------------------------------------------------
+  "MySQL is not reachable at localhost:3306"
+      -> The MySQL service is not running. Start it in Windows Services
+         (service name MySQL80) or run  net start MySQL80  as administrator.
+  "UnsupportedClassVersionError" or a Java version error
+      -> The terminal is using Java 17 or older. Do step A3.
+  An account is locked
+      -> Wait 15 minutes, or as ADMIN use A Administration -> 4 Reset password.
+  Want to start over with fresh demo data
+      -> Exit the console, then in a MySQL root session run:
+           DROP DATABASE los; CREATE DATABASE los CHARACTER SET utf8mb4;
+         (this DELETES all data; the demo data is recreated on the next start).
+  To stop everything when finished
+      -> Exit the console (0). MySQL can keep running as a Windows service.
+
+=====================================================================================
+ End of guide
+=====================================================================================

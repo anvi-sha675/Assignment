@@ -1,0 +1,3772 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+        "title": "OpenAPI definition",
+        "version": "v0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8080",
+            "description": "Generated server url"
+        }
+    ],
+    "paths": {
+        "/api/v1/customers/{id}": {
+            "get": {
+                "tags": [
+                    "Customers"
+                ],
+                "operationId": "get",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Customers"
+                ],
+                "operationId": "update",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CustomerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomerDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/applications/{id}": {
+            "get": {
+                "tags": [
+                    "Applications"
+                ],
+                "operationId": "get_1",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApplicationDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Applications"
+                ],
+                "operationId": "update_1",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ApplicationRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApplicationDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/admin/users/{code}": {
+            "put": {
+                "tags": [
+                    "Administration"
+                ],
+                "operationId": "updateUser",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/admin/schedule": {
+            "get": {
+                "tags": [
+                    "Administration"
+                ],
+                "operationId": "schedule",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Schedule"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Administration"
+                ],
+                "operationId": "updateSchedule",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Schedule"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Schedule"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/admin/product-config/{product}": {
+            "put": {
+                "tags": [
+                    "Administration"
+                ],
+                "operationId": "updateProductConfig",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "PERSONAL",
+                                "EDUCATION"
+                            ]
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProductRules"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProductRules"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/admin/business-date": {
+            "get": {
+                "tags": [
+                    "Administration"
+                ],
+                "operationId": "businessDate",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BusinessDateInfo"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Administration"
+                ],
+                "operationId": "setBusinessDate",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BusinessDate"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BusinessDateInfo"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Administration"
+                ],
+                "operationId": "resetBusinessDate",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BusinessDateInfo"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/verification/run": {
+            "post": {
+                "tags": [
+                    "Verification Center (demo)"
+                ],
+                "operationId": "run",
+                "parameters": [
+                    {
+                        "name": "scenario",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/utilities/overdue/run": {
+            "post": {
+                "tags": [
+                    "Utilities and core banking"
+                ],
+                "operationId": "runOverdue",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UtilityRun"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/utilities/core-push/run": {
+            "post": {
+                "tags": [
+                    "Utilities and core banking"
+                ],
+                "operationId": "runCorePush",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CycleResult"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/customers": {
+            "get": {
+                "tags": [
+                    "Customers"
+                ],
+                "operationId": "list",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 0
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 20
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PageViewCustomerListItem"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Customers"
+                ],
+                "operationId": "create",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CustomerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomerDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/customers/{id}/kyc-reveal": {
+            "post": {
+                "tags": [
+                    "Customers"
+                ],
+                "operationId": "revealKyc",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/KycReveal"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/calculator/preview": {
+            "post": {
+                "tags": [
+                    "Meta, calculator, dashboard"
+                ],
+                "operationId": "preview",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CalculatorRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EligibilityResult"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/logout": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "operationId": "logout",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/login": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "operationId": "login",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Login"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/change-password": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "operationId": "changePassword",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ChangePassword"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Me"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/applications": {
+            "get": {
+                "tags": [
+                    "Applications"
+                ],
+                "operationId": "list_1",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "PERSONAL",
+                                "EDUCATION"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "branch",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "customerId",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    },
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "creditApproved",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "createdAt"
+                        }
+                    },
+                    {
+                        "name": "dir",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "desc"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 0
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 20
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PageViewApplicationListItem"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Applications"
+                ],
+                "operationId": "create_1",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ApplicationRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApplicationDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/applications/{id}/submit": {
+            "post": {
+                "tags": [
+                    "Applications"
+                ],
+                "operationId": "submit",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/applications/{id}/review": {
+            "post": {
+                "tags": [
+                    "Applications"
+                ],
+                "operationId": "review",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Decision"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApplicationDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/applications/{id}/disburse": {
+            "post": {
+                "tags": [
+                    "Applications"
+                ],
+                "operationId": "disburse",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    },
+                    {
+                        "name": "Idempotency-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Disburse"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/applications/{id}/credit-approval": {
+            "post": {
+                "tags": [
+                    "Applications"
+                ],
+                "operationId": "creditApproval",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Decision"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApplicationDetail"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/alerts/{id}/ack": {
+            "post": {
+                "tags": [
+                    "Utilities and core banking"
+                ],
+                "operationId": "acknowledge",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/admin/users": {
+            "get": {
+                "tags": [
+                    "Administration"
+                ],
+                "operationId": "users",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Administration"
+                ],
+                "operationId": "createUser",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/admin/users/{code}/reset-password": {
+            "post": {
+                "tags": [
+                    "Administration"
+                ],
+                "operationId": "resetPassword",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ResetPassword"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/admin/fault-injection": {
+            "post": {
+                "tags": [
+                    "Administration"
+                ],
+                "operationId": "faultInjection",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FaultInjection"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/verification/scenarios": {
+            "get": {
+                "tags": [
+                    "Verification Center (demo)"
+                ],
+                "operationId": "scenarios",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Scenario"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/utilities/status": {
+            "get": {
+                "tags": [
+                    "Utilities and core banking"
+                ],
+                "operationId": "status",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/utilities/runs": {
+            "get": {
+                "tags": [
+                    "Utilities and core banking"
+                ],
+                "operationId": "runs",
+                "parameters": [
+                    {
+                        "name": "utility",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "OVERDUE_REVIEW",
+                                "CORE_DATA_PUSH"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/UtilityRun"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/utilities/exports": {
+            "get": {
+                "tags": [
+                    "Utilities and core banking"
+                ],
+                "operationId": "exports",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ExportFile"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/utilities/exports/{file}": {
+            "get": {
+                "tags": [
+                    "Utilities and core banking"
+                ],
+                "operationId": "download",
+                "parameters": [
+                    {
+                        "name": "file",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/search": {
+            "get": {
+                "tags": [
+                    "Meta, calculator, dashboard"
+                ],
+                "operationId": "search",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/reports": {
+            "get": {
+                "tags": [
+                    "Reports"
+                ],
+                "operationId": "list_2",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ReportInfo"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/reports/{code}": {
+            "get": {
+                "tags": [
+                    "Reports"
+                ],
+                "operationId": "run_1",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "params",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "dir",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 0
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 50
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ReportOutput"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/reports/{code}/export": {
+            "get": {
+                "tags": [
+                    "Reports"
+                ],
+                "operationId": "export",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "params",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
+                        "name": "format",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "csv"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "dir",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "byte"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/products/{product}/history": {
+            "get": {
+                "tags": [
+                    "Meta, calculator, dashboard"
+                ],
+                "operationId": "productHistory",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "PERSONAL",
+                                "EDUCATION"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/meta": {
+            "get": {
+                "tags": [
+                    "Meta, calculator, dashboard"
+                ],
+                "operationId": "meta",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/dashboard": {
+            "get": {
+                "tags": [
+                    "Meta, calculator, dashboard"
+                ],
+                "operationId": "dashboard",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Dashboard"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/customers/{id}/applications": {
+            "get": {
+                "tags": [
+                    "Customers"
+                ],
+                "operationId": "applications",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ApplicationListItem"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/customers/search": {
+            "get": {
+                "tags": [
+                    "Customers"
+                ],
+                "operationId": "search_1",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PageViewCustomerListItem"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/core-banking": {
+            "get": {
+                "tags": [
+                    "Utilities and core banking"
+                ],
+                "operationId": "core",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 0
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 20
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PageViewObject"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/core-banking/reconciliation": {
+            "get": {
+                "tags": [
+                    "Utilities and core banking"
+                ],
+                "operationId": "reconcile",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/me": {
+            "get": {
+                "tags": [
+                    "Authentication"
+                ],
+                "operationId": "me",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Me"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/csrf": {
+            "get": {
+                "tags": [
+                    "Authentication"
+                ],
+                "operationId": "csrf",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/components/schemas/CsrfToken"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/config": {
+            "get": {
+                "tags": [
+                    "Authentication"
+                ],
+                "operationId": "config",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/applications/{id}/schedule": {
+            "get": {
+                "tags": [
+                    "Applications"
+                ],
+                "operationId": "schedule_1",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Schedule"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/applications/{id}/receipt": {
+            "get": {
+                "tags": [
+                    "Applications"
+                ],
+                "operationId": "receipt",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Receipt"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/applications/{id}/receipt.pdf": {
+            "get": {
+                "tags": [
+                    "Applications"
+                ],
+                "operationId": "receiptPdf",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    },
+                    {
+                        "name": "download",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "byte"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/applications/{id}/history": {
+            "get": {
+                "tags": [
+                    "Applications"
+                ],
+                "operationId": "history",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/HistoryView"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/applications/{id}/form.pdf": {
+            "get": {
+                "tags": [
+                    "Applications"
+                ],
+                "operationId": "form",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    },
+                    {
+                        "name": "download",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "byte"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/applications/{id}/documents": {
+            "get": {
+                "tags": [
+                    "Applications"
+                ],
+                "operationId": "documents",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/applications/{id}/core-banking": {
+            "get": {
+                "tags": [
+                    "Applications"
+                ],
+                "operationId": "coreBanking",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/applications/{id}/alerts": {
+            "get": {
+                "tags": [
+                    "Applications"
+                ],
+                "operationId": "alerts",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/alerts": {
+            "get": {
+                "tags": [
+                    "Utilities and core banking"
+                ],
+                "operationId": "alerts_1",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 200
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SystemAlert"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/admin/product-config": {
+            "get": {
+                "tags": [
+                    "Administration"
+                ],
+                "operationId": "productConfig",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/admin/audit-log": {
+            "get": {
+                "tags": [
+                    "Administration"
+                ],
+                "operationId": "auditLog",
+                "parameters": [
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "user",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 0
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 50
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PageViewAuditEvent"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/admin/audit-log/types": {
+            "get": {
+                "tags": [
+                    "Administration"
+                ],
+                "operationId": "auditTypes",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "CustomerRequest": {
+                "required": [
+                    "addressLine1",
+                    "city",
+                    "dateOfBirth",
+                    "fullName",
+                    "mobile",
+                    "pinCode",
+                    "state"
+                ],
+                "type": "object",
+                "properties": {
+                    "fullName": {
+                        "maxLength": 120,
+                        "minLength": 2,
+                        "type": "string"
+                    },
+                    "dateOfBirth": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "mobile": {
+                        "pattern": "^[6-9][0-9]{9}$",
+                        "type": "string"
+                    },
+                    "email": {
+                        "maxLength": 160,
+                        "minLength": 0,
+                        "type": "string"
+                    },
+                    "addressLine1": {
+                        "maxLength": 150,
+                        "minLength": 0,
+                        "type": "string"
+                    },
+                    "addressLine2": {
+                        "maxLength": 150,
+                        "minLength": 0,
+                        "type": "string"
+                    },
+                    "city": {
+                        "maxLength": 60,
+                        "minLength": 0,
+                        "type": "string"
+                    },
+                    "state": {
+                        "maxLength": 60,
+                        "minLength": 0,
+                        "type": "string"
+                    },
+                    "pinCode": {
+                        "pattern": "^[1-9][0-9]{5}$",
+                        "type": "string"
+                    },
+                    "pan": {
+                        "maxLength": 10,
+                        "minLength": 0,
+                        "type": "string"
+                    },
+                    "aadhaar": {
+                        "maxLength": 14,
+                        "minLength": 0,
+                        "type": "string"
+                    },
+                    "version": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "CustomerDetail": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "customerCode": {
+                        "type": "string"
+                    },
+                    "fullName": {
+                        "type": "string"
+                    },
+                    "dateOfBirth": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "age": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "mobile": {
+                        "type": "string"
+                    },
+                    "mobileMasked": {
+                        "type": "string"
+                    },
+                    "emailMasked": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "addressLine1": {
+                        "type": "string"
+                    },
+                    "addressLine2": {
+                        "type": "string"
+                    },
+                    "city": {
+                        "type": "string"
+                    },
+                    "state": {
+                        "type": "string"
+                    },
+                    "pinCode": {
+                        "type": "string"
+                    },
+                    "panMasked": {
+                        "type": "string"
+                    },
+                    "aadhaarMasked": {
+                        "type": "string"
+                    },
+                    "kycStatus": {
+                        "type": "string"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "createdBy": {
+                        "type": "string"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "version": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "ApplicationRequest": {
+                "required": [
+                    "branchCode",
+                    "customerId",
+                    "monthlyIncome",
+                    "product",
+                    "requestedAmount",
+                    "tenureMonths"
+                ],
+                "type": "object",
+                "properties": {
+                    "customerId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "product": {
+                        "type": "string",
+                        "enum": [
+                            "PERSONAL",
+                            "EDUCATION"
+                        ]
+                    },
+                    "branchCode": {
+                        "type": "string"
+                    },
+                    "requestedAmount": {
+                        "type": "number"
+                    },
+                    "tenureMonths": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "monthlyIncome": {
+                        "type": "number"
+                    },
+                    "existingMonthlyObligations": {
+                        "type": "number"
+                    },
+                    "coBorrowerName": {
+                        "maxLength": 120,
+                        "minLength": 0,
+                        "type": "string"
+                    },
+                    "coBorrowerRelation": {
+                        "maxLength": 40,
+                        "minLength": 0,
+                        "type": "string"
+                    },
+                    "version": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "ApplicationDetail": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "applicationNumber": {
+                        "type": "string"
+                    },
+                    "customerId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "customerCode": {
+                        "type": "string"
+                    },
+                    "customerName": {
+                        "type": "string"
+                    },
+                    "product": {
+                        "type": "string"
+                    },
+                    "branchCode": {
+                        "type": "string"
+                    },
+                    "branchName": {
+                        "type": "string"
+                    },
+                    "requestedAmount": {
+                        "type": "number"
+                    },
+                    "tenureMonths": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "monthlyIncome": {
+                        "type": "number"
+                    },
+                    "existingMonthlyObligations": {
+                        "type": "number"
+                    },
+                    "coBorrowerName": {
+                        "type": "string"
+                    },
+                    "coBorrowerRelation": {
+                        "type": "string"
+                    },
+                    "annualInterestRate": {
+                        "type": "number"
+                    },
+                    "proposedEmi": {
+                        "type": "number"
+                    },
+                    "foirPercentage": {
+                        "type": "number"
+                    },
+                    "eligible": {
+                        "type": "boolean"
+                    },
+                    "violations": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RuleViolation"
+                        }
+                    },
+                    "checks": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RuleCheck"
+                        }
+                    },
+                    "ruleSnapshot": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "statusLabel": {
+                        "type": "string"
+                    },
+                    "rejectionStage": {
+                        "type": "string"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "createdBy": {
+                        "type": "string"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "submittedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "submittedBy": {
+                        "type": "string"
+                    },
+                    "decidedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "reviewerCode": {
+                        "type": "string"
+                    },
+                    "decisionReason": {
+                        "type": "string"
+                    },
+                    "creditApprovedBy": {
+                        "type": "string"
+                    },
+                    "creditApprovedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "creditDecisionReason": {
+                        "type": "string"
+                    },
+                    "approvedAmount": {
+                        "type": "number"
+                    },
+                    "corePushAttempts": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "corePushLastError": {
+                        "type": "string"
+                    },
+                    "version": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "hasApplicationForm": {
+                        "type": "boolean"
+                    },
+                    "disbursement": {
+                        "$ref": "#/components/schemas/DisbursementView"
+                    },
+                    "allowedActions": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "blockedReasons": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "DisbursementView": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "reference": {
+                        "type": "string"
+                    },
+                    "amount": {
+                        "type": "number"
+                    },
+                    "branchCode": {
+                        "type": "string"
+                    },
+                    "disbursedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "disbursedBy": {
+                        "type": "string"
+                    }
+                }
+            },
+            "RuleCheck": {
+                "type": "object",
+                "properties": {
+                    "ruleCode": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "passed": {
+                        "type": "boolean"
+                    },
+                    "expected": {
+                        "type": "string"
+                    },
+                    "actual": {
+                        "type": "string"
+                    },
+                    "message": {
+                        "type": "string"
+                    }
+                }
+            },
+            "RuleViolation": {
+                "type": "object",
+                "properties": {
+                    "ruleCode": {
+                        "type": "string"
+                    },
+                    "message": {
+                        "type": "string"
+                    },
+                    "expected": {
+                        "type": "string"
+                    },
+                    "actual": {
+                        "type": "string"
+                    }
+                }
+            },
+            "UserRequest": {
+                "required": [
+                    "fullName",
+                    "roles"
+                ],
+                "type": "object",
+                "properties": {
+                    "userCode": {
+                        "maxLength": 30,
+                        "minLength": 0,
+                        "type": "string"
+                    },
+                    "fullName": {
+                        "maxLength": 120,
+                        "minLength": 0,
+                        "type": "string"
+                    },
+                    "branchCode": {
+                        "type": "string"
+                    },
+                    "roles": {
+                        "uniqueItems": true,
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "LOAN_OFFICER",
+                                "REVIEWER",
+                                "CREDIT_OFFICER",
+                                "DISBURSEMENT_OFFICER",
+                                "AUDITOR",
+                                "ADMIN"
+                            ]
+                        }
+                    },
+                    "active": {
+                        "type": "boolean"
+                    },
+                    "temporaryPassword": {
+                        "maxLength": 72,
+                        "minLength": 0,
+                        "type": "string"
+                    },
+                    "version": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "Schedule": {
+                "required": [
+                    "corePushIntervalSeconds",
+                    "overdueRunTime"
+                ],
+                "type": "object",
+                "properties": {
+                    "overdueRunTime": {
+                        "type": "string"
+                    },
+                    "corePushIntervalSeconds": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "ProductRules": {
+                "required": [
+                    "annualInterestRate",
+                    "changeReason",
+                    "coBorrowerAllowed",
+                    "maxAgeYears",
+                    "maxAmount",
+                    "maxFoirPercent",
+                    "maxTenureMonths",
+                    "minAgeYears",
+                    "minAmount",
+                    "minMonthlyIncome",
+                    "minTenureMonths"
+                ],
+                "type": "object",
+                "properties": {
+                    "minAmount": {
+                        "type": "number"
+                    },
+                    "maxAmount": {
+                        "type": "number"
+                    },
+                    "minTenureMonths": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "maxTenureMonths": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "minMonthlyIncome": {
+                        "type": "number"
+                    },
+                    "annualInterestRate": {
+                        "type": "number"
+                    },
+                    "maxFoirPercent": {
+                        "type": "number"
+                    },
+                    "coBorrowerAllowed": {
+                        "type": "boolean"
+                    },
+                    "minAgeYears": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "maxAgeYears": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "changeReason": {
+                        "maxLength": 300,
+                        "minLength": 10,
+                        "type": "string"
+                    }
+                }
+            },
+            "BusinessDate": {
+                "required": [
+                    "businessDate"
+                ],
+                "type": "object",
+                "properties": {
+                    "businessDate": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                }
+            },
+            "BusinessDateInfo": {
+                "type": "object",
+                "properties": {
+                    "businessDate": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "systemDate": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "overridden": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "UtilityRun": {
+                "type": "object",
+                "properties": {
+                    "runId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "utilityName": {
+                        "type": "string",
+                        "enum": [
+                            "OVERDUE_REVIEW",
+                            "CORE_DATA_PUSH"
+                        ]
+                    },
+                    "triggerType": {
+                        "type": "string",
+                        "enum": [
+                            "SCHEDULED",
+                            "MANUAL"
+                        ]
+                    },
+                    "startedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "completedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "result": {
+                        "type": "string",
+                        "enum": [
+                            "RUNNING",
+                            "SUCCESS",
+                            "FAILED",
+                            "PARTIAL",
+                            "SKIPPED"
+                        ]
+                    },
+                    "applicationsProcessed": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "alertsCreated": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "filePath": {
+                        "type": "string"
+                    },
+                    "errorMessage": {
+                        "type": "string"
+                    },
+                    "triggeredBy": {
+                        "type": "string"
+                    }
+                }
+            },
+            "CycleResult": {
+                "type": "object",
+                "properties": {
+                    "claimed": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "pushed": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "recovered": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "failed": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "run": {
+                        "$ref": "#/components/schemas/UtilityRun"
+                    }
+                }
+            },
+            "KycReveal": {
+                "type": "object",
+                "properties": {
+                    "pan": {
+                        "type": "string"
+                    },
+                    "aadhaar": {
+                        "type": "string"
+                    }
+                }
+            },
+            "CalculatorRequest": {
+                "type": "object",
+                "properties": {
+                    "product": {
+                        "type": "string",
+                        "enum": [
+                            "PERSONAL",
+                            "EDUCATION"
+                        ]
+                    },
+                    "requestedAmount": {
+                        "type": "number"
+                    },
+                    "tenureMonths": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "monthlyIncome": {
+                        "type": "number"
+                    },
+                    "existingMonthlyObligations": {
+                        "type": "number"
+                    },
+                    "hasCoBorrower": {
+                        "type": "boolean"
+                    },
+                    "customerId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "dateOfBirth": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                }
+            },
+            "EligibilityResult": {
+                "type": "object",
+                "properties": {
+                    "annualInterestRate": {
+                        "type": "number"
+                    },
+                    "emi": {
+                        "type": "number"
+                    },
+                    "foirPercent": {
+                        "type": "number"
+                    },
+                    "eligible": {
+                        "type": "boolean"
+                    },
+                    "checks": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RuleCheck"
+                        }
+                    }
+                }
+            },
+            "Login": {
+                "required": [
+                    "password",
+                    "userCode"
+                ],
+                "type": "object",
+                "properties": {
+                    "userCode": {
+                        "maxLength": 30,
+                        "minLength": 0,
+                        "type": "string"
+                    },
+                    "password": {
+                        "maxLength": 72,
+                        "minLength": 0,
+                        "type": "string"
+                    }
+                }
+            },
+            "ChangePassword": {
+                "required": [
+                    "currentPassword",
+                    "newPassword"
+                ],
+                "type": "object",
+                "properties": {
+                    "currentPassword": {
+                        "type": "string"
+                    },
+                    "newPassword": {
+                        "maxLength": 72,
+                        "minLength": 10,
+                        "type": "string"
+                    }
+                }
+            },
+            "Me": {
+                "type": "object",
+                "properties": {
+                    "userCode": {
+                        "type": "string"
+                    },
+                    "fullName": {
+                        "type": "string"
+                    },
+                    "branchCode": {
+                        "type": "string"
+                    },
+                    "roles": {
+                        "uniqueItems": true,
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "LOAN_OFFICER",
+                                "REVIEWER",
+                                "CREDIT_OFFICER",
+                                "DISBURSEMENT_OFFICER",
+                                "AUDITOR",
+                                "ADMIN"
+                            ]
+                        }
+                    },
+                    "mustChangePassword": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "Decision": {
+                "required": [
+                    "decision"
+                ],
+                "type": "object",
+                "properties": {
+                    "decision": {
+                        "pattern": "APPROVE|REJECT",
+                        "type": "string"
+                    },
+                    "reason": {
+                        "maxLength": 500,
+                        "minLength": 0,
+                        "type": "string"
+                    }
+                }
+            },
+            "Disburse": {
+                "type": "object",
+                "properties": {
+                    "amount": {
+                        "type": "number"
+                    },
+                    "reference": {
+                        "maxLength": 40,
+                        "minLength": 0,
+                        "type": "string"
+                    },
+                    "confirmLast4": {
+                        "maxLength": 4,
+                        "minLength": 0,
+                        "type": "string"
+                    }
+                }
+            },
+            "ResetPassword": {
+                "required": [
+                    "temporaryPassword"
+                ],
+                "type": "object",
+                "properties": {
+                    "temporaryPassword": {
+                        "maxLength": 72,
+                        "minLength": 10,
+                        "type": "string"
+                    }
+                }
+            },
+            "FaultInjection": {
+                "required": [
+                    "point"
+                ],
+                "type": "object",
+                "properties": {
+                    "point": {
+                        "pattern": "DISBURSEMENT|SUBMISSION|CORE_PUSH|NONE",
+                        "type": "string"
+                    }
+                }
+            },
+            "Scenario": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "requirement": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ExportFile": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "sizeBytes": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "modifiedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                }
+            },
+            "ReportInfo": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "parameters": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "sortKeys": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "Column": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ParamValue": {
+                "type": "object",
+                "properties": {
+                    "position": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "value": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ReportOutput": {
+                "type": "object",
+                "properties": {
+                    "info": {
+                        "$ref": "#/components/schemas/ReportInfo"
+                    },
+                    "sql": {
+                        "type": "string"
+                    },
+                    "parameters": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ParamValue"
+                        }
+                    },
+                    "columns": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Column"
+                        }
+                    },
+                    "rows": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "totalRows": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "totals": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "number"
+                        }
+                    },
+                    "page": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "size": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "ActivityRow": {
+                "type": "object",
+                "properties": {
+                    "history": {
+                        "$ref": "#/components/schemas/ApplicationHistory"
+                    },
+                    "applicationNumber": {
+                        "type": "string"
+                    },
+                    "customerName": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ApplicationHistory": {
+                "type": "object",
+                "properties": {
+                    "historyId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "applicationId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "action": {
+                        "type": "string",
+                        "enum": [
+                            "CREATE",
+                            "EDIT",
+                            "SUBMIT",
+                            "REVIEW_APPROVE",
+                            "REVIEW_REJECT",
+                            "CREDIT_APPROVE",
+                            "CREDIT_REJECT",
+                            "DISBURSE",
+                            "CORE_PUSH_CLAIM",
+                            "CORE_PUSH_COMPLETE"
+                        ]
+                    },
+                    "oldStatus": {
+                        "type": "string",
+                        "enum": [
+                            "DRAFT",
+                            "UNDER_REVIEW",
+                            "APPROVED",
+                            "REJECTED",
+                            "DISBURSED",
+                            "CORE_BANKING_PUSH",
+                            "EXIT"
+                        ]
+                    },
+                    "newStatus": {
+                        "type": "string",
+                        "enum": [
+                            "DRAFT",
+                            "UNDER_REVIEW",
+                            "APPROVED",
+                            "REJECTED",
+                            "DISBURSED",
+                            "CORE_BANKING_PUSH",
+                            "EXIT"
+                        ]
+                    },
+                    "performedBy": {
+                        "type": "string"
+                    },
+                    "performedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "remarks": {
+                        "type": "string"
+                    }
+                }
+            },
+            "AttentionItem": {
+                "type": "object",
+                "properties": {
+                    "applicationId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "applicationNumber": {
+                        "type": "string"
+                    },
+                    "customerName": {
+                        "type": "string"
+                    },
+                    "product": {
+                        "type": "string"
+                    },
+                    "amount": {
+                        "type": "number"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "since": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "daysWaiting": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "note": {
+                        "type": "string"
+                    }
+                }
+            },
+            "DailyPoint": {
+                "type": "object",
+                "properties": {
+                    "day": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "count": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "amount": {
+                        "type": "number"
+                    }
+                }
+            },
+            "Dashboard": {
+                "type": "object",
+                "properties": {
+                    "businessDate": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "pipeline": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/StageCount"
+                        }
+                    },
+                    "attention": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/components/schemas/AttentionItem"
+                            }
+                        }
+                    },
+                    "trend": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/DailyPoint"
+                        }
+                    },
+                    "funnel": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/NamedCount"
+                        }
+                    },
+                    "rejectionReasons": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/NamedCount"
+                        }
+                    },
+                    "activity": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ActivityRow"
+                        }
+                    }
+                }
+            },
+            "NamedCount": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "count": {
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                }
+            },
+            "StageCount": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    },
+                    "count": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "amount": {
+                        "type": "number"
+                    }
+                }
+            },
+            "CustomerListItem": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "customerCode": {
+                        "type": "string"
+                    },
+                    "fullName": {
+                        "type": "string"
+                    },
+                    "mobileMasked": {
+                        "type": "string"
+                    },
+                    "dateOfBirth": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "age": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "city": {
+                        "type": "string"
+                    },
+                    "kycStatus": {
+                        "type": "string"
+                    },
+                    "activeApplications": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "totalApplications": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "disbursedTotal": {
+                        "type": "number"
+                    }
+                }
+            },
+            "PageViewCustomerListItem": {
+                "type": "object",
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CustomerListItem"
+                        }
+                    },
+                    "total": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "page": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "size": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "totalPages": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "ApplicationListItem": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "applicationNumber": {
+                        "type": "string"
+                    },
+                    "customerId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "customerCode": {
+                        "type": "string"
+                    },
+                    "customerName": {
+                        "type": "string"
+                    },
+                    "product": {
+                        "type": "string"
+                    },
+                    "branchCode": {
+                        "type": "string"
+                    },
+                    "requestedAmount": {
+                        "type": "number"
+                    },
+                    "tenureMonths": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "proposedEmi": {
+                        "type": "number"
+                    },
+                    "foirPercentage": {
+                        "type": "number"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "statusLabel": {
+                        "type": "string"
+                    },
+                    "rejectionStage": {
+                        "type": "string"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "submittedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "decidedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "creditApproved": {
+                        "type": "boolean"
+                    },
+                    "approvedAmount": {
+                        "type": "number"
+                    },
+                    "createdBy": {
+                        "type": "string"
+                    },
+                    "reviewerCode": {
+                        "type": "string"
+                    },
+                    "creditApprovedBy": {
+                        "type": "string"
+                    },
+                    "creditApprovedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                }
+            },
+            "PageViewObject": {
+                "type": "object",
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "object"
+                        }
+                    },
+                    "total": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "page": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "size": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "totalPages": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "CsrfToken": {
+                "type": "object",
+                "properties": {
+                    "parameterName": {
+                        "type": "string"
+                    },
+                    "token": {
+                        "type": "string"
+                    },
+                    "headerName": {
+                        "type": "string"
+                    }
+                }
+            },
+            "PageViewApplicationListItem": {
+                "type": "object",
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ApplicationListItem"
+                        }
+                    },
+                    "total": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "page": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "size": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "totalPages": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "Receipt": {
+                "type": "object",
+                "properties": {
+                    "applicationNumber": {
+                        "type": "string"
+                    },
+                    "applicationId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "customerCode": {
+                        "type": "string"
+                    },
+                    "customerName": {
+                        "type": "string"
+                    },
+                    "product": {
+                        "type": "string"
+                    },
+                    "amount": {
+                        "type": "number"
+                    },
+                    "reference": {
+                        "type": "string"
+                    },
+                    "disbursedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "branchCode": {
+                        "type": "string"
+                    },
+                    "branchName": {
+                        "type": "string"
+                    },
+                    "disbursedBy": {
+                        "type": "string"
+                    }
+                }
+            },
+            "HistoryView": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "action": {
+                        "type": "string"
+                    },
+                    "oldStatus": {
+                        "type": "string"
+                    },
+                    "newStatus": {
+                        "type": "string"
+                    },
+                    "performedBy": {
+                        "type": "string"
+                    },
+                    "performedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "remarks": {
+                        "type": "string"
+                    }
+                }
+            },
+            "SystemAlert": {
+                "type": "object",
+                "properties": {
+                    "alertId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "applicationId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "applicationNumber": {
+                        "type": "string"
+                    },
+                    "customerName": {
+                        "type": "string"
+                    },
+                    "alertType": {
+                        "type": "string",
+                        "enum": [
+                            "REVIEW_OVERDUE"
+                        ]
+                    },
+                    "alertDate": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "details": {
+                        "type": "string"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "acknowledgedBy": {
+                        "type": "string"
+                    },
+                    "acknowledgedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                }
+            },
+            "AuditEvent": {
+                "type": "object",
+                "properties": {
+                    "auditId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "eventType": {
+                        "type": "string"
+                    },
+                    "userCode": {
+                        "type": "string"
+                    },
+                    "occurredAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "businessDate": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "ipAddress": {
+                        "type": "string"
+                    },
+                    "userAgent": {
+                        "type": "string"
+                    },
+                    "target": {
+                        "type": "string"
+                    },
+                    "details": {
+                        "type": "string"
+                    },
+                    "outcome": {
+                        "type": "string"
+                    }
+                }
+            },
+            "PageViewAuditEvent": {
+                "type": "object",
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AuditEvent"
+                        }
+                    },
+                    "total": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "page": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "size": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "totalPages": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            }
+        }
+    }
+}
