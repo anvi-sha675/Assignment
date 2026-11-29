@@ -1,0 +1,11 @@
+{
+  "name": "sanchay-los-docgen",
+  "private": true,
+  "type": "module",
+  "description": "Renders Mermaid diagrams and the Design Document PDF (node render.mjs)",
+  "dependencies": {
+    "mermaid": "11.4.1",
+    "playwright": "1.49.1",
+    "pptxgenjs": "^3.12.0"
+  }
+}
