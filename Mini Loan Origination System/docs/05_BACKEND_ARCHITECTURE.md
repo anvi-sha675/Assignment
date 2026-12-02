@@ -60,6 +60,43 @@ record. Any controller that starts to contain logic is a design error.
 
 ## 4. Bridging Spring and the composition root
 
+```mermaid
+flowchart TD
+    subgraph spring["Spring container — loan-web only"]
+        CTL["@RestController<br/>8 controllers, /api/v1"]
+        SEC["Security filter chain<br/>@PreAuthorize"]
+        BEANS["CoreBeans<br/>@Bean per service"]
+    end
+    subgraph plain["loan-core — no framework"]
+        CTX["CoreContext<br/>composition root"]
+        SVC["Services<br/>(the single instances)"]
+        DAO["DAOs + TransactionManager"]
+        SCH["UtilitySchedulerManager"]
+    end
+    CON["loan-console<br/>ConsoleApplication"]
+    DB[("MySQL 8")]
+
+    CTX -->|"1. los.yml, pool, Flyway,<br/>rule seeding, user bootstrap"| SVC
+    CTX --> DAO
+    CTX --> SCH
+    BEANS -->|"exposes the SAME instances"| SVC
+    CTL --> BEANS
+    SEC --> CTL
+    CON -->|"holds its own CoreContext,<br/>calls the same classes directly"| SVC
+    SVC --> DAO --> DB
+    SCH --> SVC
+
+    style spring fill:#eef3f9,stroke:#1E4C7C
+    style plain fill:#fdf6e3,stroke:#C9A227
+    style CTX fill:#C9A227,color:#000
+    style SVC fill:#1E4C7C,color:#fff
+```
+
+The arrow from `CoreBeans` is the whole trick: Spring does not *construct* any domain
+object, it only publishes what `CoreContext` already built. So the browser and the terminal
+reach byte-identical service instances, and the domain can be tested with no Spring context
+at all.
+
 `CoreContext` builds the entire domain by hand — pool, Flyway, rule seeding, user
 bootstrap, every DAO, every service, the scheduler, and a shutdown hook. `CoreBeans` then
 publishes those same instances:

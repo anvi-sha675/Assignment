@@ -148,6 +148,40 @@ version 3 of the PERSONAL rules keeps showing version 3 after an administrator p
 version 4 — which is why the Assessment tab can display the exact rule set used, and why
 reports and the Application Form stay truthful about the past.
 
+### 2.7.1 The shape of every write
+
+```mermaid
+sequenceDiagram
+    participant C as Controller / console
+    participant S as Service method
+    participant TM as TransactionManager
+    participant DB as MySQL
+    participant FS as data/ directory
+
+    C->>S: one business operation
+    S->>TM: inTransaction(...)
+    TM->>DB: setAutoCommit(false)
+    TM->>DB: SELECT ... FOR UPDATE
+    Note over S,DB: re-validate, run the rules
+    TM->>DB: UPDATE ... AND status = ? AND version = ?
+    alt 0 rows — someone else changed it first
+        TM->>DB: ROLLBACK
+        TM-->>C: 409 CONCURRENT_MODIFICATION
+    else 1 row
+        TM->>DB: INSERT application_history
+        opt a PDF is produced
+            S->>FS: write a temporary file
+        end
+        TM->>DB: COMMIT
+        TM->>FS: after-commit: atomic move
+        TM-->>C: 200 / 201
+    end
+    Note over TM,FS: any exception → ROLLBACK,<br/>after-rollback deletes the temp file
+```
+
+The history row shares the fate of the change it records, and a generated document can
+never outlive a rollback.
+
 ### 2.8 Transaction boundaries
 
 | Operation | One transaction contains | Locks |

@@ -23,6 +23,57 @@ How failures are represented, returned to the browser, rendered to the user and 
 
 ---
 
+### 1.1 From failure to screen
+
+```mermaid
+flowchart LR
+    subgraph core["loan-core"]
+        V["ValidationException"]
+        B["BusinessRuleException"]
+        A1["AuthenticationException"]
+        A2["AuthorizationException"]
+        N["NotFoundException"]
+        D["DuplicateResourceException"]
+        CC["ConcurrencyException"]
+        ST["InvalidStateTransitionException"]
+        DA["DataAccessException"]
+    end
+    GEH["GlobalExceptionHandler<br/>@RestControllerAdvice"]
+    subgraph http["RFC 7807 problem+json"]
+        H400["400 VALIDATION_FAILED"]
+        H401["401 BAD_CREDENTIALS"]
+        H403["403 FORBIDDEN_ROLE /<br/>MAKER_CHECKER_VIOLATION"]
+        H404["404 NOT_FOUND"]
+        H409["409 DUPLICATE_* ·<br/>CONCURRENT_MODIFICATION ·<br/>INVALID_STATE_TRANSITION"]
+        H422["422 business rule"]
+        H500["500 — logged in full,<br/>no SQL returned"]
+    end
+    subgraph ui["The SPA"]
+        F["Inline field errors<br/>via fieldMap()"]
+        T["Toast with the server's message"]
+        CARD["A card linking to the<br/>existing record (from details)"]
+        RELOAD["Refetch and ask the user to retry"]
+        SIGN["los:unauthorized →<br/>clear user + query cache"]
+        ERR["ErrorState with the traceId"]
+    end
+
+    V --> GEH --> H400 --> F
+    B --> GEH --> H422 --> T
+    A1 --> GEH --> H401 --> SIGN
+    A2 --> GEH --> H403 --> T
+    N --> GEH --> H404 --> T
+    D --> GEH --> H409 --> CARD
+    CC --> GEH --> H409 --> RELOAD
+    ST --> GEH --> H409 --> T
+    DA --> GEH --> H500 --> ERR
+
+    style GEH fill:#1E4C7C,color:#fff
+    style H500 fill:#8C2F2F,color:#fff
+```
+
+One handler, one shape, every time — including for framework errors, because
+`spring.mvc.problemdetails.enabled` is deliberately `false`.
+
 ## 2. The problem shape
 
 ```json

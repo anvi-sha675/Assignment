@@ -9,6 +9,40 @@ are in [TEST_CASES.md](TEST_CASES.md) ([XLSX](TEST_CASES.xlsx)); results are in
 
 ## 1. Levels
 
+```mermaid
+flowchart TD
+    subgraph pyramid["Where the 225 automated tests sit"]
+        direction TB
+        P["Playwright E2E — 4<br/>real Chromium against the real jar<br/>5-role happy path · rejection · screenshots"]
+        VS["Verification scenarios — 14<br/>S01–S14 on the isolated los_verify schema"]
+        W["Web / MockMvc — 30<br/>role matrix · CSRF · headers ·<br/>path traversal · strict parsing"]
+        I["Integration — 46<br/>real MySQL 8: journeys, transactions,<br/>concurrency, locking, utilities, reports"]
+        U["Unit — 128 Java + 15 Vitest + 2 console<br/>no database: EMI, FOIR, the six rules,<br/>49 status pairs, both formatters"]
+    end
+    G1["ArchUnit — 7 rules"]
+    G2["JaCoCo — 85% line gate<br/>on service and dao"]
+    G3["tsc -b · ESLint --max-warnings 0"]
+
+    U --> I --> W --> VS --> P
+    G1 -.->|"fails the build"| U
+    G3 -.->|"fails the build"| U
+    G2 -.->|"fails the build"| I
+
+    style U fill:#1E4C7C,color:#fff
+    style I fill:#C9A227,color:#000
+    style W fill:#1E4C7C,color:#fff
+    style VS fill:#0E2A47,color:#fff
+    style P fill:#4A4A4A,color:#fff
+    style G1 fill:#eef3f9,stroke:#1E4C7C
+    style G2 fill:#eef3f9,stroke:#1E4C7C
+    style G3 fill:#eef3f9,stroke:#1E4C7C
+```
+
+Read it bottom-up: the wide base needs nothing external, the middle needs a real MySQL, and
+the top drives a browser. The three pale boxes are gates rather than levels — they fail the
+build instead of reporting a count.
+## 1. Levels
+
 | Level | Tool | Runs against | Count | Covers |
 |---|---|---|---|---|
 | Unit (Java) | JUnit 5 + AssertJ | nothing external | — | EMI and FOIR arithmetic, the six rules, the state machine, formatting, helpers, report definitions |

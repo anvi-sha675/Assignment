@@ -88,6 +88,40 @@ With field errors:
 code and name on a duplicate-mobile conflict. Full catalogue:
 [15_ERROR_HANDLING.md](15_ERROR_HANDLING.md).
 
+### 1.5.1 What every request passes through
+
+```mermaid
+flowchart TD
+    REQ(["POST /api/v1/applications/42/submit"]) --> TF["TraceIdFilter<br/>assign traceId → MDC + X-Trace-Id"]
+    TF --> CSRF{"CSRF: X-XSRF-TOKEN<br/>matches the cookie?"}
+    CSRF -->|no| E403A["403 CSRF_REJECTED"]
+    CSRF -->|yes| AUTHN{"Session present?"}
+    AUTHN -->|no| E401["401 UNAUTHENTICATED<br/>problem+json, never a redirect"]
+    AUTHN -->|yes| URL{"URL role rule<br/>(before the body is parsed)"}
+    URL -->|fails| E403B["403 FORBIDDEN_ROLE"]
+    URL -->|passes| SV{"SessionValidationFilter<br/>still active? roles unchanged?<br/>password generation same? under 8 h?"}
+    SV -->|no| E401
+    SV -->|yes| PC{"PasswordChangeRequiredFilter<br/>mustChangePassword set?"}
+    PC -->|yes| E403C["403 — only change-password<br/>and logout are allowed"]
+    PC -->|no| BV{"Bean Validation on the DTO record"}
+    BV -->|fails| E400["400 VALIDATION_FAILED<br/>+ errors[]"]
+    BV -->|passes| PRE{"@PreAuthorize on the method"}
+    PRE -->|fails| E403B
+    PRE -->|passes| CTL["Controller → one service call"]
+    CTL --> ACC{"Access: role, then maker–checker"}
+    ACC -->|fails| E403D["403 MAKER_CHECKER_VIOLATION"]
+    ACC -->|passes| TX["Service transaction<br/>lock · rules · guarded UPDATE · history"]
+    TX --> OK(["200 / 201 JSON"])
+
+    style OK fill:#1E4C7C,color:#fff
+    style TX fill:#C9A227,color:#000
+```
+
+Authorisation appears three times on that path by design — the URL rule is cheap and early,
+`@PreAuthorize` documents the method, and only the service can judge maker–checker because
+only it has loaded the application. Every refusal is rendered as `problem+json` carrying the
+same `traceId` as the log line.
+
 ### 1.6 Role notation in the tables below
 
 "Role" is the **URL-level** requirement. `@PreAuthorize` on the method repeats it, and the

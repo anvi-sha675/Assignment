@@ -47,6 +47,56 @@ On a narrow screen the rail becomes a sheet behind the menu button.
 
 ---
 
+### 2.1 The screen map
+
+Grey means the item only appears for the roles listed; the rail hides the rest.
+
+```mermaid
+flowchart LR
+    L(["/login · /signup · public landing at /"]) --> D["Dashboard  /"]
+    subgraph ov["Overview — everyone"]
+        D
+        AP["Applications  /applications"]
+        NEW["New application  /applications/new"]
+        DETAIL["Application detail  /applications/:id"]
+        CU["Customers  /customers"]
+        C360["Customer 360  /customers/:id"]
+    end
+    subgraph lend["Lending — role-gated"]
+        RV["Review queue  /review<br/>REVIEWER · AUDITOR · ADMIN"]
+        CR["Credit approval  /credit<br/>CREDIT_OFFICER · AUDITOR · ADMIN"]
+        DI["Disbursements  /disbursement<br/>DISBURSEMENT_OFFICER · AUDITOR · ADMIN"]
+    end
+    subgraph ops["Operations — everyone"]
+        CB["Core banking  /core-banking"]
+        RP["Reports  /reports/:code"]
+        UT["Utilities  /utilities"]
+        AU["Audit log  /audit<br/>ADMIN · AUDITOR"]
+    end
+    subgraph ctl["Control"]
+        AD["Administration  /admin<br/>ADMIN · AUDITOR"]
+        VE["Verification  /verification<br/>ADMIN, demo profile only"]
+    end
+    PR["Print views<br/>/applications/:id/form/print<br/>/applications/:id/receipt"]
+
+    CU --> C360 --> DETAIL
+    AP --> DETAIL
+    NEW --> DETAIL
+    RV --> DETAIL
+    CR --> DETAIL
+    DI --> DETAIL --> PR
+    D --> AP
+    D --> RV
+    D --> CB
+
+    style lend fill:#fdf6e3,stroke:#C9A227
+    style ctl fill:#f4f4f4,stroke:#4A4A4A
+    style D fill:#1E4C7C,color:#fff
+    style DETAIL fill:#0E2A47,color:#fff
+```
+
+---
+
 ## 3. Dashboard
 
 The landing screen once signed in.
@@ -102,6 +152,22 @@ if you go back.
 | 2 · Product and branch | `PERSONAL` or `EDUCATION`, and the booking branch. The current rules for that product are shown |
 | 3 · Terms | Amount, tenure in whole months, monthly income, existing monthly obligations, and an optional co-borrower (name **and** relation) |
 | 4 · Review and create | A summary, then **Create draft** |
+
+```mermaid
+flowchart LR
+    S1["1 · Customer<br/>pick one, or create<br/>without leaving the wizard"] --> S2["2 · Product and branch<br/>PERSONAL or EDUCATION<br/>current rules shown"]
+    S2 --> S3["3 · Terms<br/>amount · tenure · income<br/>obligations · co-borrower"]
+    S3 --> S4["4 · Review and create"]
+    S3 -.->|"as you type"| CALC["POST /calculator/preview<br/>EMI · FOIR gauge · 6-rule checklist<br/>nothing is saved"]
+    CALC -.->|"fix it before the customer is rejected"| S3
+    S4 --> D["Create draft<br/>PL/BR001/2026/000123"]
+    D --> DET([Application detail page])
+    D -.->|"customer already has an active<br/>application for this product"| DUP["409 card naming it"]
+
+    style CALC fill:#C9A227,color:#000
+    style D fill:#1E4C7C,color:#fff
+    style DUP fill:#8C2F2F,color:#fff
+```
 
 ### 5.1 The live assessment
 

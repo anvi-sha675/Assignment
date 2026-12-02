@@ -27,6 +27,46 @@ There is **no** client-side state-management library and no component framework.
 state lives in TanStack Query, the little UI state there is lives in component state or the
 URL, and the component kit is written in this repository.
 
+### 1.1 How a screen gets its data
+
+```mermaid
+flowchart TD
+    subgraph app["The SPA"]
+        MAIN["main.tsx<br/>mount + QueryClient"]
+        APP["App.tsx<br/>routes + RequireAuth"]
+        AUTH["lib/auth.tsx<br/>AuthProvider · useAuth · idle warning"]
+        LAYOUT["components/Layout.tsx<br/>rail · top bar · Ctrl+K palette"]
+        PAGE["pages/*.tsx<br/>one file per screen"]
+        HOOKS["lib/hooks.ts<br/>query hooks · URL-synced filters"]
+        UI["components/ui.tsx · domain.tsx · actions.tsx"]
+        FMT["lib/format.ts<br/>Indian grouping · BigInt sums"]
+        API["lib/api.ts<br/>CSRF · credentials · ApiError"]
+    end
+    Q[("TanStack Query cache")]
+    SRV["loan-web<br/>/api/v1"]
+
+    MAIN --> APP --> LAYOUT --> PAGE
+    APP --> AUTH
+    PAGE --> HOOKS --> Q
+    Q -->|"miss, or invalidated"| API
+    API -->|"fetch, session cookie + X-XSRF-TOKEN"| SRV
+    SRV -->|"JSON — money as strings"| API --> Q --> HOOKS --> PAGE
+    PAGE --> UI --> FMT
+    API -.->|"401 → los:unauthorized event"| AUTH
+    AUTH -.->|"clears user + cache"| Q
+
+    style API fill:#1E4C7C,color:#fff
+    style Q fill:#C9A227,color:#000
+    style SRV fill:#0E2A47,color:#fff
+```
+
+Two edges carry most of the design. Everything server-shaped goes **through the query
+cache**, so a mutation invalidates keys rather than pages pushing state around. And a 401
+anywhere raises one window event that clears both the user and the cache, so the whole app
+falls back to sign-in from a single place.
+
+---
+
 ## 2. Source layout
 
 ```

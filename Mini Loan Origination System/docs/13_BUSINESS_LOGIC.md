@@ -35,6 +35,39 @@ change reason of 10–300 characters and the `ADMIN` role.
 
 ## 2. The eligibility rules
 
+```mermaid
+flowchart TD
+    S([Submit a DRAFT]) --> SNAP["Snapshot the current rule version<br/>into rule_snapshot"]
+    SNAP --> EMI["Calculate EMI"]
+    EMI --> FOIR["Calculate FOIR at scale 10"]
+    FOIR --> R1{"AMOUNT_RANGE"}
+    R1 --> R2{"TENURE_RANGE"}
+    R2 --> R3{"MIN_INCOME"}
+    R3 --> R4{"AGE_RANGE — on the business date"}
+    R4 --> R5{"FOIR_LIMIT — full precision"}
+    R5 --> R6{"CO_BORROWER — allowed for this product?"}
+    R6 --> ALL{"Did every rule pass?"}
+    ALL -->|yes| OK["status = UNDER_REVIEW<br/>history SUBMIT"]
+    ALL -->|"no — ALL failures collected"| REJ["status = REJECTED<br/>rejection_stage = SUBMISSION<br/>every failed rule in remarks"]
+
+    R1 -.->|"fail — recorded, not thrown"| ALL
+    R2 -.-> ALL
+    R3 -.-> ALL
+    R4 -.-> ALL
+    R5 -.-> ALL
+    R6 -.-> ALL
+
+    style REJ fill:#8C2F2F,color:#fff
+    style OK fill:#1E4C7C,color:#fff
+    style SNAP fill:#C9A227,color:#000
+```
+
+The dotted edges matter: a failing rule does **not** stop the run. Everything is evaluated,
+every result is kept, and the decision is taken once at the end — which is why the rejection
+panel can list three reasons at once. The same engine backs
+`POST /api/v1/calculator/preview`, where nothing is written, so the wizard's live assessment
+and the real submission can never disagree.
+
 All six rules are evaluated on **every** submission. There is no short-circuit: an
 applicant who fails three rules is told about all three, because telling them one at a
 time wastes a visit. Each rule returns a `RuleCheck` carrying its code, label, pass/fail,
