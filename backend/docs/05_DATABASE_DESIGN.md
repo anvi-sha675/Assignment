@@ -142,6 +142,39 @@ truthful about the past.
 
 ### 2.8 Transaction boundaries
 
+Every mutating operation is one transaction, opened and closed by a **service** method —
+never by a DAO and never by a front end. The shape is always the same:
+
+```mermaid
+sequenceDiagram
+    participant S as Service method
+    participant TM as TransactionManager
+    participant DB as MySQL
+    participant FS as File system
+
+    S->>TM: inTransaction(...)
+    TM->>DB: setAutoCommit(false)
+    TM->>DB: SELECT ... FOR UPDATE (lock the row)
+    Note over S,DB: re-validate, apply the rules
+    TM->>DB: UPDATE ... WHERE id = ? AND status = ? AND version = ?
+    alt 0 rows affected
+        TM->>DB: ROLLBACK
+        TM-->>S: ConcurrencyException (409)
+    else 1 row affected
+        TM->>DB: INSERT application_history (same transaction)
+        opt a document is generated
+            S->>FS: write to a temporary file
+        end
+        TM->>DB: COMMIT
+        TM->>FS: after-commit hook: atomic move into place
+        TM-->>S: result
+    end
+    Note over TM,FS: on any exception: ROLLBACK,<br/>then after-rollback hook deletes the temp file
+```
+
+Two properties fall out of this and are worth stating plainly: the history row shares the
+fate of the change it records, and a generated file can never outlive a rollback.
+
 | Operation | One transaction contains | Locks held |
 |---|---|---|
 | Create customer | duplicate checks, `CUSTOMER` sequence, insert | sequence row |

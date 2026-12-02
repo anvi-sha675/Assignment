@@ -38,6 +38,27 @@ An application can never skip a stage and can never move backwards. The last two
 stages are not human steps: a background utility performs them, and no person can
 trigger a transition into them.
 
+```mermaid
+flowchart LR
+    A([Customer applies]) --> B[DRAFT]
+    B -->|"submitted, every rule passes"| C[UNDER_REVIEW]
+    B -->|"a rule fails"| R[REJECTED]
+    C -->|"reviewer approves"| D["APPROVED<br/>(Credit Approval)"]
+    C -->|"reviewer rejects"| R
+    D -->|"credit officer rejects"| R
+    D -->|"money paid out"| E[DISBURSED]
+    E -->|"background utility"| F[CORE_BANKING_PUSH]
+    F --> G([EXIT])
+
+    style R fill:#8C2F2F,color:#fff
+    style G fill:#1E4C7C,color:#fff
+    style E fill:#C9A227,color:#000
+    style F fill:#4A4A4A,color:#fff
+```
+
+Rejection remembers **where** it happened — `SUBMISSION`, `UNDER_REVIEW` or
+`CREDIT_APPROVAL` — along with the reason.
+
 ## 3. What the console build contains
 
 | Module | Responsibility |

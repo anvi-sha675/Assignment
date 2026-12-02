@@ -91,6 +91,37 @@ deliberate: the menus stay predictable and the authorisation happens where it ma
 
 ---
 
+### 2.2 The menu map
+
+```mermaid
+flowchart LR
+    M{{"Main menu"}}
+    M --> C1["1 Customers"] --> C1a["1 Create · 2 Search · 3 View<br/>4 Edit · 5 Reveal full KYC"]
+    M --> C2["2 Applications"] --> C2a["1 Create draft · 2 Edit draft · 3 Submit<br/>4 View + history · 5 List · 6 Schedule · 7 Documents"]
+    M --> C3["3 Review"] --> C3a["1 Approve · 2 Reject"]
+    M --> C4["4 Credit Approval"] --> C4a["1 Submit credit approval · 2 Reject"]
+    M --> C5["5 Disbursement"] --> C5a["1 Disburse · 2 View receipt · 3 Save receipt PDF"]
+    M --> C6["6 Reports"] --> C6a["1–8 — R1, R2a, R2b, R3a,<br/>R3b, R4, R5, R6 · CSV export"]
+    M --> C7["7 Utilities"] --> C7a["1–2 Run now · 3 Runs · 4 Alerts · 5 Reconciliation<br/>6 Acknowledge · 7 Core records · 8 Schedule"]
+    M --> C8["8 Settings"] --> C8a["1–2 Business date · 3 View rules<br/>4 Reload · 5 Edit rules · 6 History"]
+    M --> C9["9 Demo"] --> C9a["1 Rollback test<br/>2 Verification scenarios"]
+    M --> CD["D Dashboard"]
+    M --> CA["A Administration"] --> CAa["1 List users · 2 Create · 3 Edit<br/>4 Reset password · 5 Audit log"]
+    M --> CP["P Change my password"]
+    M --> CS["S Switch user"]
+    M --> C0["0 Exit"]
+
+    style M fill:#0E2A47,color:#fff
+    style C9 fill:#C9A227,color:#000
+    style CA fill:#1E4C7C,color:#fff
+```
+
+`9 Demo` exists only in the demo profile. Every other menu is always visible — the **action**
+checks your role, not the menu, so a forbidden choice prints `[FORBIDDEN_ROLE]` and changes
+nothing.
+
+---
+
 ## 3. Menu reference
 
 ### 3.1 `1` Customers

@@ -40,6 +40,37 @@ applicant who fails three rules is told about all three, because telling them on
 time wastes a visit. Each rule returns a `RuleCheck` carrying its code, label, pass/fail,
 the expected value, the actual value and a sentence explaining both.
 
+```mermaid
+flowchart TD
+    S([Submit a DRAFT]) --> SNAP["Snapshot the current rule version<br/>into rule_snapshot"]
+    SNAP --> EMI["Calculate EMI<br/>P·r·(1+r)^n / ((1+r)^n − 1)"]
+    EMI --> FOIR["Calculate FOIR at scale 10<br/>(obligations + EMI) / income × 100"]
+    FOIR --> R1{"AMOUNT_RANGE<br/>min ≤ amount ≤ max?"}
+    R1 --> R2{"TENURE_RANGE<br/>min ≤ months ≤ max?"}
+    R2 --> R3{"MIN_INCOME<br/>income ≥ minimum?"}
+    R3 --> R4{"AGE_RANGE<br/>21–60 on the business date?"}
+    R4 --> R5{"FOIR_LIMIT<br/>FOIR ≤ cap, full precision?"}
+    R5 --> R6{"CO_BORROWER<br/>allowed for this product?"}
+    R6 --> ALL{"Did every rule pass?"}
+    ALL -->|yes| OK["status = UNDER_REVIEW<br/>history SUBMIT"]
+    ALL -->|"no — collect ALL failures"| REJ["status = REJECTED<br/>rejection_stage = SUBMISSION<br/>remarks list every failed rule"]
+
+    R1 -.->|"fail — recorded, not thrown"| ALL
+    R2 -.-> ALL
+    R3 -.-> ALL
+    R4 -.-> ALL
+    R5 -.-> ALL
+    R6 -.-> ALL
+
+    style REJ fill:#8C2F2F,color:#fff
+    style OK fill:#1E4C7C,color:#fff
+    style SNAP fill:#C9A227,color:#000
+```
+
+The dotted edges are the important part: a failing rule does **not** stop the run. Every
+rule is evaluated, every result is kept, and the decision is taken once at the end — which
+is why a rejection can list three reasons at once.
+
 | Order | Code | Passes when | Failure message pattern |
 |:-:|---|---|---|
 | 1 | `AMOUNT_RANGE` | `min_amount ≤ requested_amount ≤ max_amount` | *Requested amount ₹49,999.00 is outside the PERSONAL range of ₹50,000.00 to ₹5,00,000.00* |

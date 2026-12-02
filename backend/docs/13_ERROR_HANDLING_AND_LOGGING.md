@@ -19,6 +19,42 @@ How failures are represented, surfaced and recorded in the backend + console bui
 
 ---
 
+### 1.1 What happens when something fails
+
+```mermaid
+flowchart TD
+    A["An action is attempted"] --> V{"Prompt validation<br/>(ConsoleIO)"}
+    V -->|invalid| VA["Explain and re-ask<br/>nothing is saved"] --> A
+    V -->|"'cancel'"| CAN(["Abandon, nothing saved"])
+    V -->|valid| SVC["Service method"]
+    SVC --> AUTH{"Access: role,<br/>then maker–checker"}
+    AUTH -->|refused| E1["AuthorizationException<br/>FORBIDDEN_ROLE / MAKER_CHECKER_VIOLATION"]
+    AUTH -->|allowed| TX["TransactionManager: BEGIN"]
+    TX --> RULES{"Domain rules,<br/>state machine, constraints"}
+    RULES -->|"rule refuses"| E2["BusinessRuleException<br/>InvalidStateTransitionException"]
+    RULES -->|"unique key hit"| E3["DuplicateResourceException<br/>mapped by constraint name"]
+    RULES -->|"0 rows affected"| E4["ConcurrencyException"]
+    RULES -->|"SQL failure"| E5["DataAccessException"]
+    RULES -->|ok| OK["COMMIT<br/>+ history row"] --> DONE(["Result shown"])
+
+    E1 --> RB
+    E2 --> RB
+    E3 --> RB
+    E4 --> RB
+    E5 --> RB
+    RB["ROLLBACK — nothing persisted,<br/>no history row, temp files deleted"] --> PR["MenuController.attempt catches LosException"]
+    PR --> MSG(["Prints [CODE] message<br/>and returns to the menu"])
+
+    style RB fill:#8C2F2F,color:#fff
+    style OK fill:#1E4C7C,color:#fff
+    style MSG fill:#C9A227,color:#000
+```
+
+The single most important edge is `RB`: **every** failure path rolls the whole transaction
+back before anything is reported, so a reported error always means "nothing changed".
+
+---
+
 ## 2. The exception hierarchy
 
 ```

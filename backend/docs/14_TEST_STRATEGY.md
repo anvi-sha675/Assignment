@@ -8,6 +8,34 @@ with every test record written out is in [../TESTING.md](../TESTING.md).
 
 ## 1. Levels
 
+```mermaid
+flowchart TD
+    subgraph pyramid["Where the 181 automated tests sit"]
+        direction TB
+        E["Verification scenarios — 14<br/>S01–S14, isolated los_verify schema<br/>driven by VerificationRunnerTest"]
+        I["Integration — 46<br/>real MySQL 8 on los_test<br/>journeys, transactions, concurrency,<br/>locking, utilities, reports, admin"]
+        U["Unit — 128 + console 7<br/>no database: EMI, FOIR, the six rules,<br/>49 status pairs, formatting, helpers"]
+    end
+    G1["ArchUnit — 7 rules<br/>layering · no ORM · clock · no float money"]
+    G2["JaCoCo — 85% line gate<br/>on service and dao"]
+    M["Manual E1–E25<br/>operator acceptance"]
+
+    U --> I --> E
+    G1 -.->|"fails the build"| U
+    G2 -.->|"fails the build"| I
+    E -.-> M
+
+    style U fill:#1E4C7C,color:#fff
+    style I fill:#C9A227,color:#000
+    style E fill:#0E2A47,color:#fff
+    style G1 fill:#4A4A4A,color:#fff
+    style G2 fill:#4A4A4A,color:#fff
+```
+
+Read it bottom-up: the wide base is fast and needs nothing external; the middle needs a real
+MySQL; the top demonstrates the mandated scenarios end to end. The two grey boxes are gates
+rather than levels — they fail the build rather than reporting a count.
+
 | Level | Tool | Runs against | Count (last run) | Purpose |
 |---|---|---|---|---|
 | Unit | JUnit 5 + AssertJ | Nothing external | — | Arithmetic, rules, the state machine, formatting, helpers |
