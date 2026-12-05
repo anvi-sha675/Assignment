@@ -80,7 +80,7 @@ preinstalled on the runner.
 | `UtilitiesIntegrationTest` | integration | Both utilities: scheduling, run-now, `SKIPPED` under contention, alert uniqueness, the CSV, two-phase push, backoff, crash recovery, reconciliation |
 | `ReportsAndAdminIntegrationTest` | integration | R1 filters, totals, pagination, whitelisted sort; R2–R6 aggregates; CSV and XLSX export; product-rules validation and versioning; lockout; forced change; KYC encryption and reveal; customer search |
 | `SessionSecurityIntegrationTest` | integration | Revocation on disable, role change and reset; idle and absolute limits |
-| `WebSecurityTest` | MockMvc | 25+ tests: the role matrix, CSRF rejection, security headers, path traversal, fractional tenure, maker–checker over HTTP |
+| `WebSecurityTest` | MockMvc | 30 tests: the role matrix, CSRF rejection, security headers, path traversal, fractional tenure, maker–checker over HTTP |
 | `ArchitectureTest` | architecture | The seven layering and discipline rules |
 | `VerificationRunnerTest` | integration | All fourteen scenarios pass on the isolated schema |
 | `ConsoleIOTest`, `TablePrinterTest` | unit | Prompt validation and re-asking; alignment, Indian amounts, footers |

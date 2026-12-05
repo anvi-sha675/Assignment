@@ -88,7 +88,7 @@ $env:LOS_TEST_DB_URL="jdbc:mysql://127.0.0.1:3306/los_test?useSSL=false&allowPub
 ```
 Tests run: 174, Failures: 0, Errors: 0, Skipped: 0     (loan-core)
 All coverage checks have been met.
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0       (loan-console)
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0       (loan-console)
 BUILD SUCCESS
 ```
 
