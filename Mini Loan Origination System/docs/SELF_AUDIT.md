@@ -76,11 +76,11 @@ Environment used for verification: Windows 11, JDK 23 (compiling with `--release
 | Unit tests (EMI, FOIR, rules, ages, formatter, 7×7 state machine, overdue days) | ✓ | |
 | Integration tests for all 12 scenarios + constraints, concurrency, crash recovery, rerun, report SQL | ✓ | run against local MySQL 8.0.43 |
 | Integration tests on local MySQL | ✔ | Default `los_test` / `los_web` on `127.0.0.1:3306`, overridable with `LOS_TEST_DB_URL` |
-| MockMvc security tests | ✓ | 25 tests |
+| MockMvc security tests | ✓ | 30 tests |
 | Playwright E2E happy path + rejection, screenshots to docs/evidence | ✓ | 4 tests, 17 screenshots |
 | ArchUnit | ✓ | 7 rules |
-| JaCoCo ≥ 85% on service and dao | ✓ | 90.9% / 90.7% lines; build gate enabled |
-| CI badge | ✗ | No GitHub remote exists yet; add the badge once the repository is pushed |
+| JaCoCo ≥ 85% on service and dao | ✓ | 90.8% / 90.6% lines; build gate enabled |
+| CI badge | ✗ | Not added; continuous integration is outside the brief's scope |
 | Verification Center on isolated `los_verify` with HTML evidence | ✓ | 14 / 14, `docs/evidence/verification_*.html` |
 
 ## §7 Documentation

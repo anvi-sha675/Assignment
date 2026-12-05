@@ -22,7 +22,7 @@ and console deliverable.
 ## 1. What is identical
 
 `loan-core` is effectively the same domain in both. Comparing the two trees with comments
-stripped, **113 of 117 files are identical**, and the following are not merely "similar" —
+stripped, **114 of 117 files are identical**, and the following are not merely "similar" —
 they are the **same code**:
 
 | Shared | Where |
