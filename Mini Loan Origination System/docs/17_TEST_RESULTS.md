@@ -28,7 +28,7 @@ The 85 written cases with their inputs and evidence are in
 | Frontend unit (Vitest) | **15 / 15** | `npm test` green |
 | End-to-end (Playwright) | **4 / 4** | 17 screenshots written to `docs/evidence/` |
 | ArchUnit | **7 / 7 rules** | part of the core run |
-| JaCoCo gate (85% lines on `service` and `dao`) | **met** | 90.9% `service`, 90.7% `dao` — *All coverage checks have been met.* |
+| JaCoCo gate (85% lines on `service` and `dao`) | **met** | 90.8% `service`, 90.6% `dao` — *All coverage checks have been met.* |
 | Verification scenarios S01–S14 | **14 / 14** | `/verification` as `ADMIN`; HTML evidence written |
 | Written test cases TC-001…TC-085 | **85 Pass, 0 Fail** | [TEST_CASES.md](TEST_CASES.md) |
 | Lint and typecheck | **clean** | `npm run lint` with `--max-warnings 0`; `tsc -b --noEmit` |
@@ -42,10 +42,10 @@ The 85 written cases with their inputs and evidence are in
 
 | Package | Line coverage | Gate |
 |---|---|---|
-| `com.sanchay.los.service` (with `service.eligibility`) | **90.9%** | 85% |
-| `com.sanchay.los.dao` | **90.7%** | 85% |
+| `com.sanchay.los.service` | **90.8%** | 85% |
+| `com.sanchay.los.dao` | **90.6%** | 85% |
 
-The gate is enforced (`-Djacoco.haltOnFailure=true` in CI): the build fails below it rather
+The gate is enforced on every build (`-Djacoco.haltOnFailure=true`): the build fails below it rather
 than reporting and continuing.
 
 ---
@@ -117,7 +117,7 @@ Run from `/verification` as `ADMIN` against the isolated `los_verify` schema.
 
 ## 6. Persistence check
 
-Run in CI after the Playwright suite, and reproducible locally:
+Reproducible locally; the CI workflow repeats it after the Playwright suite:
 
 | Step | Result |
 |---|:-:|

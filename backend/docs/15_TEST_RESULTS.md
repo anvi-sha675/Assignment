@@ -23,7 +23,7 @@ The script that produces these results, with every input value written out, is
 |---|:-:|---|
 | Automated tests — `loan-core` | **174 / 174** | `Tests run: 174, Failures: 0, Errors: 0, Skipped: 0` |
 | Automated tests — `loan-console` | **7 / 7** | `Tests run: 7, Failures: 0, Errors: 0, Skipped: 0` (`ConsoleIOTest` 5, `TablePrinterTest` 2) |
-| JaCoCo coverage gate (85% lines on `service` and `dao`) | **met** | `All coverage checks have been met.` — 90.9% on `service`, 90.7% on `dao` |
+| JaCoCo coverage gate (85% lines on `service` and `dao`) | **met** | `All coverage checks have been met.` — 90.8% on `service`, 91.0% on `dao` |
 | ArchUnit architecture rules | **7 / 7** | part of the core run |
 | Verification scenarios S01–S14 | **14 / 14** | console `9` → `2`; HTML evidence file written |
 | Manual tests E1–E25 | **27 / 27** | table in §4 |
@@ -47,10 +47,10 @@ was touched.
 
 | Package | Line coverage | Gate |
 |---|---|---|
-| `com.sanchay.los.service` (and `service.eligibility`) | 90.9% | 85% |
-| `com.sanchay.los.dao` | 90.7% | 85% |
+| `com.sanchay.los.service` | 90.8% | 85% |
+| `com.sanchay.los.dao` | 91.0% | 85% |
 
-The gate is enforced (`jacoco.haltOnFailure=true` in CI); the build fails below it rather
+The gate is enforced on every build (`jacoco.haltOnFailure=true`); the build fails below it rather
 than reporting and continuing.
 
 ---
