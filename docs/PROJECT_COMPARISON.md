@@ -10,7 +10,7 @@ This repository holds **two deliverables of one product**, Sanchay LOS:
 | Front end | A terminal | A browser, plus the same terminal |
 | Runtime needed | JDK 21, MySQL 8 | JDK 21, MySQL 8 (Node 22 only for front-end development) |
 | Artefact | `sanchay-los-console.jar` | `sanchay-los.jar` (API + UI in one jar) and `sanchay-los-console.jar` |
-| Documentation | [`backend/docs/`](../backend/docs/) — 20 numbered documents | [`Mini Loan Origination System/docs/`](../Mini%20Loan%20Origination%20System/docs/) — 23 numbered documents + the OpenAPI specification |
+| Documentation | [`backend/docs/`](../backend/docs/) — 20 numbered documents | [`Mini Loan Origination System/docs/`](../Mini%20Loan%20Origination%20System/docs/) — 23 numbered documents, one of them the OpenAPI specification |
 | README | [`backend/README.md`](../backend/README.md) | [`Mini Loan Origination System/README.md`](../Mini%20Loan%20Origination%20System/README.md) |
 
 Both run against the same schema and implement the same rules. The web folder is the
